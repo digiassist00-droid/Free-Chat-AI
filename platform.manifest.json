@@ -1,0 +1,18 @@
+{
+  "appId": "freechat-ai",
+  "name": "FreeChat AI",
+  "version": "1.4.0",
+  "integrationLevel": "L0",
+  "integrationNotes": "Listed in the DigiAssist Control Plane catalog (L0 Linked). No sign-in and no backend: chats and API keys stay in the browser. Not tenant-aware.",
+  "stack": "Single-file static HTML/JS PWA (no build step), hosted on Vercel",
+  "tenantModel": "none (per-device browser storage)",
+  "authentication": "none",
+  "dependencies": ["AI providers called directly from the browser with the user's own free keys (Groq, Gemini, Cohere, OpenRouter)", "Pollinations (images)"],
+  "requiredConfig": [],
+  "healthEndpoint": "/health.json",
+  "versionEndpoint": "/version.json",
+  "releaseNotes": "RELEASE_NOTES.json",
+  "languages": ["en", "fil"],
+  "themes": ["light", "dark"],
+  "events": { "emits": [], "consumes": [] }
+}

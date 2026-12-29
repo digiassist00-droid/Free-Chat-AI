@@ -2,6 +2,18 @@
  "app": "freechat-ai",
  "entries": [
   {
+   "version": "1.4.0",
+   "date": "2026-12-29",
+   "title": "Automatic chat titles, chats grouped by date and a tidier menu",
+   "type": "new",
+   "published": false,
+   "bullets": [
+    "After the first reply, the AI gives each new chat a short name. Chats you rename yourself are never changed. You can turn this off in System > Settings.",
+    "The chat list is now grouped: Pinned, Today, Yesterday, Previous 7 days, Previous 30 days and Older.",
+    "The chat menu and chat list are more compact, so more fits on the screen."
+   ]
+  },
+  {
    "version": "1.3.0",
    "date": "2026-12-29",
    "title": "Rename your chats, plus undo and more chat actions",
