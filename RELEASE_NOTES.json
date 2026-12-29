@@ -1,0 +1,19 @@
+{
+ "app": "freechat-ai",
+ "entries": [
+  {
+   "version": "1.0.0",
+   "date": "2026-12-29",
+   "title": "A fresh, faster FreeChat AI",
+   "type": "new",
+   "published": false,
+   "bullets": [
+    "New premium look with Light and Dark mode.",
+    "Now in English and Filipino. Switch anytime in the menu.",
+    "Updated to the latest free AI models, so replies work again.",
+    "Safer backups: your API keys are never included in an export.",
+    "Works on phones, tablets and computers, in any orientation."
+   ]
+  }
+ ]
+}

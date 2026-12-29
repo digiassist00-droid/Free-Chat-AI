@@ -1,0 +1,20 @@
+{
+  "app_id": "freechat-ai",
+  "name": "FreeChat AI",
+  "version": "1.0.0",
+  "integration_level": "L0",
+  "stack": "Static single-file PWA (HTML/CSS/JS), localStorage, service worker; hosted on Vercel",
+  "config": {
+    "languages": ["en", "tl"],
+    "themes": ["light", "dark"],
+    "storage": "Browser localStorage (per device). The user's own free API keys (Gemini, OpenRouter, Groq, Cohere, Pollinations) are entered by the user and sent only to the chosen provider."
+  },
+  "tables_used": [],
+  "functions_used": [],
+  "events": { "emitted": [], "consumed": [] },
+  "health": "/health.json",
+  "version_endpoint": "/version.json",
+  "release_notes_source": "release_notes table (CP); RELEASE_NOTES.json is a copy",
+  "tenant_model": "none (single-user, data stays in the browser)",
+  "notes": "L0 Linked only: no connector, no central login, no tenant data."
+}
