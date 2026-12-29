@@ -2,6 +2,18 @@
  "app": "freechat-ai",
  "entries": [
   {
+   "version": "1.2.1",
+   "date": "2026-12-29",
+   "title": "Clearer image errors and a second free image source",
+   "type": "improved",
+   "published": false,
+   "bullets": [
+    "If the first image server does not answer, the app now tries a second free source automatically.",
+    "When an image cannot be made, you now see the real reason, such as a key that was not accepted or no free credit left.",
+    "Paid OpenRouter images are skipped once the app learns they need credit, so you no longer wait for them."
+   ]
+  },
+  {
    "version": "1.2.0",
    "date": "2026-12-29",
    "title": "Chat in several tabs, a cleaner menu and better images",

@@ -1,7 +1,7 @@
-// FreeChat AI — Service Worker (v1.2.0)
+// FreeChat AI — Service Worker (v1.2.1)
 // App-shell cache for fast loading and offline opening. Cross-origin requests
 // (AI APIs, image servers, CDN scripts, fonts) always go straight to the network.
-const CACHE_VERSION = 'freechat-ai-v1.2.0';
+const CACHE_VERSION = 'freechat-ai-v1.2.1';
 const SHELL = ['/', '/index.html', '/manifest.json', '/favicon.png', '/favicon.svg',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'];
 

@@ -597,7 +597,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 <div id="alerts" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-var APP_VERSION='1.2.0';
+var APP_VERSION='1.2.1';
 var LANG=(function(){try{return localStorage.getItem('fc_lang')==='tl'?'tl':'en';}catch(e){return 'en';}})();
 function tx(tl,en){return LANG==='en'?en:tl;}
 function cc(n){return n+' '+tx('karakter','characters');}
@@ -1225,7 +1225,7 @@ function imgNewSeed(u,retryIdx){
   var nu=u.replace(/seed=\d+/,'seed='+Math.floor(Math.random()*1000000000));
   if(typeof retryIdx==='number'){
     var m=POLLINATION_FALLBACK_MODELS[retryIdx%POLLINATION_FALLBACK_MODELS.length];
-    nu=nu.replace(/model=[^&]+/,'model='+m);
+    if(nu.indexOf('image.pollinations.ai')===-1)nu=nu.replace(/model=[^&]+/,'model='+m);
   }
   return nu;
 }
@@ -1241,19 +1241,61 @@ function imgErr(img){
   var r=parseInt(img.getAttribute('data-retries')||'0',10);
   var l=img.parentElement.querySelector('.imgload');
   if(r>=3){
+    // 2nd free source: Pollinations keyless endpoint (tried once per image)
+    if(!img.getAttribute('data-legacy')&&/^https:\/\/gen\.pollinations\.ai\/image\//i.test(img.src)){
+      var pm=img.src.match(/\/image\/([^?]+)/);
+      if(pm){
+        img.setAttribute('data-gen',img.src);
+        img.setAttribute('data-legacy','1');img.setAttribute('data-retries','1');
+        var alt='https://image.pollinations.ai/prompt/'+pm[1]+'?width=1024&height=1024&nologo=true&model=flux&seed='+Math.floor(Math.random()*1000000000);
+        persistImgUrl(img,alt);
+        if(l)l.innerHTML='&#9203; '+tx('Hindi sumagot ang unang image server. Sinusubukan ang pangalawang libreng source...','The first image server did not answer. Trying the second free source...');
+        img.src=alt;return;
+      }
+    }
     img.style.display='block';
     apiKeys=readKeys();
-    if(apiKeys.openrouter&&apiKeys.openrouter.trim()){
+    if(apiKeys.openrouter&&apiKeys.openrouter.trim()&&!orImgBlocked()){
       imgFallbackToOpenRouter(img);
       return;
     }
     setImgState(img,'failed');
-    if(l)l.innerHTML=imgBusyHtml();
+    imgDiagnose(img,l);
     return;
   }
   var delay=[3,8,15][r];
   if(l)l.innerHTML='&#9203; '+tx('Busy ang free image server. Auto-retry sa '+delay+'s... (subok '+(r+1)+'/3)','The free image server is busy. Retrying in '+delay+'s... (attempt '+(r+1)+'/3)');
   setTimeout(function(){img.setAttribute('data-retries',String(r+1));img.src=imgNewSeed(img.src,r+1);},delay*1000);
+}
+function persistImgUrl(img,url){
+  try{
+    var mi=parseInt(img.getAttribute('data-mi'),10),ii=parseInt(img.getAttribute('data-ii'),10);
+    var chat=chats[img.getAttribute('data-cid')||activeChatId];
+    if(chat&&chat.messages[mi]&&chat.messages[mi].images&&ii>=0){chat.messages[mi].images[ii]=url;saveChats();}
+  }catch(e){}
+}
+function orImgBlocked(){try{return localStorage.getItem('fc_or_img_block')==='1';}catch(e){return false;}}
+function orImgBlock(on){try{if(on)localStorage.setItem('fc_or_img_block','1');else localStorage.removeItem('fc_or_img_block');}catch(e){}}
+async function probeStatus(u){
+  try{
+    var c=new AbortController();var t=setTimeout(function(){try{c.abort();}catch(e){}},12000);
+    var r=await fetch(u,{signal:c.signal});clearTimeout(t);var st=r.status;try{c.abort();}catch(e){}return st;
+  }catch(e){return 0;}
+}
+function diagHint(st){
+  if(st===401||st===403)return tx('Hindi tinanggap ang Pollinations key mo. Gumawa ng bago sa enter.pollinations.ai at ilagay sa System > API keys.','Your Pollinations key was not accepted. Create a new one at enter.pollinations.ai and add it in System > API keys.');
+  if(st===402)return tx('Ubos na ang libreng credit (pollen) ng Pollinations key mo. Hintayin ang daily reset o gumamit ng ibang key.','Your Pollinations key has no free credit (pollen) left. Wait for the daily reset or use another key.');
+  if(st===429)return tx('Masyadong maraming request sa Pollinations. Maghintay ng ilang saglit bago subukan ulit.','Too many requests to Pollinations. Wait a little before trying again.');
+  if(st>=500)return tx('Down o sobrang busy ang Pollinations server ngayon. Subukan ulit mamaya.','The Pollinations server is down or very busy right now. Try again later.');
+  if(st>=200&&st<300)return tx('Sumasagot ang server pero hindi ma-load ang image. Subukan ulit o gumawa ng bagong variation.','The server answers but the image could not load. Try again or make a new variation.');
+  return tx('Walang sagot mula sa image server (busy, offline, o hinarang ng browser).','No answer from the image server (busy, offline or blocked by the browser).');
+}
+async function imgDiagnose(img,l){
+  if(l)l.innerHTML=imgBusyHtml('&#8987; '+tx('Sinusuri kung ano ang problema...','Checking what went wrong...'));
+  var g=img.getAttribute('data-gen');
+  var st=null;
+  if(g)st=await probeStatus(g);
+  if(l&&l.isConnected)l.innerHTML=imgBusyHtml(st==null?'':diagHint(st)+(st?' (HTTP '+st+')':''));
 }
 // Kapag ubos na ang 3 retries ng Pollinations at may OpenRouter key, subukan
 // na lang gumawa ng image gamit ang OpenRouter (Gemini image model) bilang
@@ -1275,7 +1317,11 @@ async function imgFallbackToOpenRouter(img){
     saveChats();renderMessages();
   }catch(err){
     setImgState(img,'failed');
-    if(l)l.innerHTML='&#9888;&#65039; '+tx('Busy si Pollinations at pumalya rin ang OpenRouter fallback (','Pollinations is busy and the OpenRouter fallback failed too (')+'`'+esc((err.message||String(err)).slice(0,120))+'`). <button class="ab" onclick="imgRetry(this)">&#128260; Retry Pollinations</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; Show/Open</button>';
+    var em=String((err&&err.message)||err);
+    var paid=/balance|credit|\$1|402|payment/i.test(em);
+    if(paid)orImgBlock(true);
+    var hint=paid?tx('Ang image ng OpenRouter ay may bayad (kailangan ng credit), kaya lalaktawan na ito. Kailangan pa rin ng gumaganang Pollinations key.','OpenRouter images are paid (they need credit), so this will be skipped from now on. A working Pollinations key is still needed.'):tx('Pumalya rin ang OpenRouter fallback: ','The OpenRouter fallback failed too: ')+esc(em.slice(0,120));
+    if(l)l.innerHTML=imgBusyHtml(hint);
   }
 }
 function imgRetry(btn){
@@ -1762,6 +1808,7 @@ var keyTimer={};
 function saveKey(p,v){
   var trimmed=String(v||'').replace(/\s+/g,'');
   apiKeys[p]=trimmed;
+  orImgBlock(false);
   try{localStorage.setItem('fc_keys',JSON.stringify(apiKeys));}catch(e){showToast(tx('Hindi ma-save ang key (puno ang storage).','Could not save the key (storage full).'),'error');}
   updateKeyStatus(p);
   clearTimeout(keyTimer[p]);
@@ -2566,7 +2613,7 @@ Object.assign(STRINGS,{
   alert_test:['Subukan ang alert','Test the alert'],alert_test_s:['Tingnan at pakinggan kung paano lalabas ang tapos nang sagot.','See and hear what a finished reply looks like.'],alert_test_b:['Subukan','Test']
 });
 
-function imgBusyHtml(){return '&#9888;&#65039; '+tx('Busy o mabagal ang free image server. Hindi ito text AI.','The free image server is busy or slow. This is not the text AI.')+' <button class="ab" onclick="imgRetry(this)">&#128260; '+tx('Subukan ulit','Retry')+'</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; '+tx('Ipakita / Buksan','Show / Open')+'</button>';}
+function imgBusyHtml(hint){return '&#9888;&#65039; '+tx('Hindi nakagawa ng image.','Could not create the image.')+(hint?' '+hint:' '+tx('Busy o mabagal ang free image server. Hindi ito text AI.','The free image server is busy or slow. This is not the text AI.'))+'<br><button class="ab" onclick="imgRetry(this)">&#128260; '+tx('Subukan ulit','Retry')+'</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; '+tx('Ipakita / Buksan','Show / Open')+'</button>';}
 
 // ============ INIT EXTRAS ============
 document.getElementById('ver-badge').textContent='FreeChat AI v'+APP_VERSION;
