@@ -2,6 +2,21 @@
  "app": "freechat-ai",
  "entries": [
   {
+   "version": "1.2.0",
+   "date": "2026-12-29",
+   "title": "Chat in several tabs, a cleaner menu and better images",
+   "type": "new",
+   "published": false,
+   "bullets": [
+    "Open several chats in tabs. Each one can answer at the same time, so you can keep working while another reply is on its way.",
+    "Get an alert when a reply is ready: a card in the app, a sound, a badge on the tab title, and an optional phone notification.",
+    "AI roles, System prompt, API keys, backups and Clear all chats now live in one tidy System menu.",
+    "Images now match what you ask for, even when you type in Filipino. You can see and edit the prompt, pick a style, or make a new variation.",
+    "Answers follow the role you pick, and the AI is told to say so when it is not sure instead of guessing.",
+    "New Stop button, and each chat keeps its own draft while you switch."
+   ]
+  },
+  {
    "version": "1.1.0",
    "date": "2026-12-29",
    "title": "Your color, a new logo and faster replies",

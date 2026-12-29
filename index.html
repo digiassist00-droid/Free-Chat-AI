@@ -309,6 +309,79 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .att-btn .ic,.mic-btn .ic,.img-mode-btn .ic{width:19px;height:19px}
 #send-btn .ic{width:18px;height:18px}
+/* ===== v1.2.0: tabs, alerts, System menu, image prompt ===== */
+#tabbar{display:flex;align-items:stretch;gap:6px;padding:7px 10px 0;background:var(--sidebar);border-bottom:1px solid var(--border);min-height:42px;padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+#tabbar .tabs{display:flex;gap:4px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;align-items:flex-end}
+#tabbar .tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;display:flex;align-items:center;gap:7px;max-width:190px;min-width:84px;padding:8px 8px 8px 12px;border:1px solid transparent;border-bottom:none;border-radius:10px 10px 0 0;font-size:12.5px;color:var(--muted);cursor:pointer;flex:0 0 auto;transition:background .18s,color .18s;background:transparent;min-height:34px;user-select:none}
+.tab:hover{background:var(--panel-2);color:var(--text)}
+.tab.active{background:var(--panel);color:var(--text);border-color:var(--border);font-weight:600;box-shadow:inset 0 2px 0 var(--accent);margin-bottom:-1px;padding-bottom:9px}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab-t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tab-x{flex:none;width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted);opacity:.65;transition:background .15s,opacity .15s,color .15s}
+.tab:hover .tab-x,.tab.active .tab-x{opacity:1}
+.tab-x:hover{background:var(--accent-soft);color:var(--danger)}
+.tab-spin{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid rgba(var(--accent-rgb),.25);border-top-color:var(--accent);animation:tspin .8s linear infinite}
+.tab-dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.2);animation:tpulse 1.6s ease-in-out infinite}
+.tab.unread .tab-t{color:var(--text);font-weight:600}
+.tab-new{flex:none;align-self:center;width:30px;height:30px;border-radius:9px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:17px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-bottom:3px;transition:all .18s}
+.tab-new:hover{color:var(--accent-text);border-color:var(--accent);background:var(--accent-soft)}
+@keyframes tspin{to{transform:rotate(360deg)}}
+@keyframes tpulse{50%{box-shadow:0 0 0 6px rgba(var(--accent-rgb),0)}}
+.ci-st{flex:none;display:inline-flex;align-items:center}
+.ci-st .tab-spin{width:11px;height:11px}
+.ci-st .tab-dot{width:8px;height:8px}
+.ci.unread .ci-title{color:var(--text);font-weight:600}
+/* alert cards */
+#alerts{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:998;display:flex;flex-direction:column;gap:8px;width:min(340px,calc(100vw - 28px));pointer-events:none}
+.alert-card{pointer-events:auto;display:flex;align-items:center;gap:11px;background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--success);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);cursor:pointer;animation:alin .4s var(--spring) both;transition:opacity .25s,transform .25s var(--ease)}
+.alert-card.err{border-left-color:var(--danger)}
+.alert-card.out{opacity:0;transform:translateX(24px)}
+.alert-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.al-ic{flex:none;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;background:rgba(27,138,87,.14);color:var(--success)}
+.alert-card.err .al-ic{background:rgba(214,48,58,.14);color:var(--danger)}
+.al-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.al-tx b{font-size:12.5px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-tx span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.al-go{flex:none;font-size:11.5px;font-weight:700;color:var(--accent-text);padding:4px 8px;border-radius:8px;background:var(--accent-soft)}
+.al-x{flex:none;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;color:var(--muted)}
+.al-x:hover{background:var(--accent-soft);color:var(--danger)}
+@keyframes alin{from{opacity:0;transform:translateX(30px) scale(.96)}to{opacity:1;transform:none}}
+/* System menu */
+.sys-grp{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:16px 2px 7px}
+.sys-grp:first-of-type{margin-top:4px}
+.sys-row{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel-2);color:var(--text);cursor:pointer;text-align:left;margin-bottom:6px;transition:border-color .18s,background .18s,transform .18s var(--ease);min-height:52px}
+.sys-row:hover{border-color:var(--accent);background:var(--accent-soft)}
+.sys-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sys-ic{flex:none;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent-text)}
+.sys-ic .ic{width:17px;height:17px}
+.sys-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sys-tx b{font-size:13.5px;font-weight:600}
+.sys-tx small{font-size:11.5px;color:var(--muted);line-height:1.35}
+.sys-ch{flex:none;color:var(--muted);font-size:18px}
+.sys-row.danger{border-color:rgba(214,48,58,.35)}
+.sys-row.danger .sys-ic{background:rgba(214,48,58,.12);color:var(--danger)}
+.sys-row.danger b{color:var(--danger)}
+.sys-row.danger:hover{background:rgba(214,48,58,.08);border-color:var(--danger)}
+.fb.sys-btn{background:var(--panel);border:1px solid var(--border);margin-top:4px;font-weight:600;color:var(--text);min-height:40px}
+.fb.sys-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.fb.sys-btn .ic{color:var(--accent-text)}
+/* image prompt block */
+.imgmeta{margin:8px 0 2px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--panel-2);max-width:560px}
+.im-l{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.im-t{display:block;font-size:12.5px;line-height:1.5;color:var(--text);word-break:break-word}
+.im-edit{width:100%;min-height:74px;font-family:var(--font);font-size:12.5px;line-height:1.5;border:1px solid var(--border);border-radius:9px;padding:8px 10px;background:var(--panel);color:var(--text);resize:vertical;outline:none}
+.im-edit:focus{border-color:var(--accent)}
+.im-styles{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.im-chip{border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:16px;cursor:pointer;transition:all .15s;min-height:28px}
+.im-chip:hover{color:var(--text);border-color:var(--accent)}
+.im-chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);border-color:transparent}
+.im-act{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.hint-s{font-size:11.5px;color:var(--muted);line-height:1.45}
+@media(max-width:560px){#alerts{right:10px;left:10px;width:auto}.tab{max-width:150px;min-width:72px}}
+@media (prefers-reduced-motion:reduce){.tab-spin,.tab-dot,.alert-card{animation:none}}
+#send-btn.stop{background:linear-gradient(135deg,#d6303a,#b3202a);box-shadow:0 2px 10px rgba(214,48,58,.35);color:#fff}
+#send-btn.stop .ic{width:18px;height:18px;fill:currentColor}
 </style>
 </head>
 <body data-theme="light">
@@ -340,6 +413,8 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+<symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
 </defs></svg>
 <div id="overlay" onclick="closeSidebar()"></div>
 <aside id="sidebar" aria-label="Sidebar">
@@ -357,14 +432,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
     <div class="seg" role="group" aria-label="Theme"><button id="th-light" onclick="setTheme('light')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>&nbsp;<span data-i="light">Light</span></button><button id="th-dark" onclick="setTheme('dark')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>&nbsp;<span data-i="dark">Dark</span></button></div>
     <div class="sb-label" data-i="color_label">Color</div>
     <div class="swatches" id="swatches" role="group" aria-label="Accent color"></div>
-    <button class="fb" onclick="openRoleModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg><span data-i="roles">AI Roles</span></button>
-    <button class="fb" onclick="openModal('sys-modal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg><span data-i="sysprompt">System prompt</span></button>
-    <button class="fb" onclick="openModal('settings-modal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i="settings">Settings</span></button>
-    <button class="fb" onclick="openModal('api-modal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg><span data-i="apikeys">API keys</span></button>
-    <button class="fb" onclick="exportChats()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg><span data-i="export">Export backup</span></button>
-    <button class="fb" onclick="document.getElementById('import-input').click()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg><span data-i="import">Import backup</span></button>
-    <input type="file" id="import-input" accept=".json,application/json" style="display:none" onchange="importChats(this.files)">
-    <button class="fb danger" onclick="clearAllChats()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg><span data-i="clear">Clear all chats</span></button>
+    <button class="fb sys-btn" onclick="openModal('system-modal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gear"/></svg><span data-i="system">System</span></button>
     <div class="ver" id="ver-badge">v1.0.0</div>
   </div>
 </aside>
@@ -388,6 +456,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
     <span id="role-ind" class="role-ind" style="display:none"></span>
     <div id="api-st"><div class="sdot" id="sdot"></div><span id="stxt">Ready</span></div>
   </header>
+  <nav id="tabbar" aria-label="Open chats"></nav>
   <div id="chat-area" aria-live="polite"></div>
   <div id="input-area">
     <div class="iw">
@@ -491,12 +560,44 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
       <div><div class="sl" data-i="notify">Notify me</div><div class="ss" data-i="notify_s">Get a notification when the AI finishes replying (while you are in another tab or app)</div></div>
       <button class="tog" id="tog-notif" onclick="toggleNotif(this)" aria-label="Notifications"></button>
     </div>
+    <div class="sr">
+      <div><div class="sl" data-i="rtemp">Auto temperature by role</div><div class="ss" data-i="rtemp_s">Careful roles (Tutor, Code, Analyst, Legal) answer more precisely; creative roles are more playful.</div></div>
+      <button class="tog on" id="tog-rtemp" onclick="togSett('roleTemp',this)" aria-label="Auto temperature by role"></button>
+    </div>
+    <div class="sr">
+      <div><div class="sl" data-i="sound">Sound alert</div><div class="ss" data-i="sound_s">A short chime when a reply finishes in another tab or while you are away.</div></div>
+      <button class="tog on" id="tog-sound" onclick="togSett('sound',this)" aria-label="Sound alert"></button>
+    </div>
+    <div class="sr">
+      <div><div class="sl" data-i="alert_test">Test the alert</div><div class="ss" data-i="alert_test_s">See and hear what a finished reply looks like.</div></div>
+      <button class="bg2" style="padding:8px 14px;min-height:36px" onclick="testAlert()" data-i="alert_test_b">Test</button>
+    </div>
     <div class="ma2"><button class="bg2" onclick="closeModal('settings-modal')" data-i="close">Close</button><button class="bp" onclick="closeModal('settings-modal');showToast(tx('Nai-save!','Saved!'),'success')" data-i="done">Done</button></div>
   </div>
 </div>
+<div class="mbk" id="system-modal" role="dialog" aria-modal="true" aria-labelledby="system-h">
+  <div class="modal">
+    <h2 id="system-h" data-i="system_h">System</h2>
+    <p class="msub" data-i="system_sub">Preferences, AI behavior and your data, all in one place.</p>
+    <div class="sys-grp" data-i="sg_prefs">Preferences</div>
+    <button class="sys-row" onclick="sysOpen('settings-modal')"><span class="sys-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg></span><span class="sys-tx"><b data-i="settings">Settings</b><small data-i="sd_settings">Replies, temperature, alerts and sound</small></span><span class="sys-ch" aria-hidden="true">&rsaquo;</span></button>
+    <div class="sys-grp" data-i="sg_ai">AI</div>
+    <button class="sys-row" onclick="sysOpen('role')"><span class="sys-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></span><span class="sys-tx"><b data-i="roles">AI roles</b><small data-i="sd_roles">Change how the AI behaves in this chat</small></span><span class="sys-ch" aria-hidden="true">&rsaquo;</span></button>
+    <button class="sys-row" onclick="sysOpen('sys-modal')"><span class="sys-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="sys-tx"><b data-i="sysprompt">System prompt</b><small data-i="sd_sysprompt">Default instructions for the AI</small></span><span class="sys-ch" aria-hidden="true">&rsaquo;</span></button>
+    <button class="sys-row" onclick="sysOpen('api-modal')"><span class="sys-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-key"/></svg></span><span class="sys-tx"><b data-i="apikeys">API keys</b><small data-i="sd_apikeys">Add your free keys (Groq, Gemini, and more)</small></span><span class="sys-ch" aria-hidden="true">&rsaquo;</span></button>
+    <div class="sys-grp" data-i="sg_data">Your data</div>
+    <button class="sys-row" onclick="sysOpen('export')"><span class="sys-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></span><span class="sys-tx"><b data-i="export">Export backup</b><small data-i="sd_export">Download all chats as a file (no API keys)</small></span><span class="sys-ch" aria-hidden="true">&rsaquo;</span></button>
+    <button class="sys-row" onclick="sysOpen('import')"><span class="sys-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg></span><span class="sys-tx"><b data-i="import">Import backup</b><small data-i="sd_import">Restore chats from a backup file</small></span><span class="sys-ch" aria-hidden="true">&rsaquo;</span></button>
+    <input type="file" id="import-input" accept=".json,application/json" style="display:none" onchange="importChats(this.files)">
+    <div class="sys-grp" data-i="sg_danger">Danger zone</div>
+    <button class="sys-row danger" onclick="sysOpen('clear')"><span class="sys-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg></span><span class="sys-tx"><b data-i="clear">Clear all chats</b><small data-i="sd_clear">Permanently delete every conversation</small></span><span class="sys-ch" aria-hidden="true">&rsaquo;</span></button>
+    <div class="ma2"><button class="bp" onclick="closeModal('system-modal')" data-i="close">Close</button></div>
+  </div>
+</div>
+<div id="alerts" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-var APP_VERSION='1.1.0';
+var APP_VERSION='1.2.0';
 var LANG=(function(){try{return localStorage.getItem('fc_lang')==='tl'?'tl':'en';}catch(e){return 'en';}})();
 function tx(tl,en){return LANG==='en'?en:tl;}
 function cc(n){return n+' '+tx('karakter','characters');}
@@ -529,6 +630,9 @@ function sanitizeChats(src){
       if(Array.isArray(m.images)){var im=m.images.map(cleanUrl).filter(Boolean);if(im.length)nm.images=im;}
       if(Array.isArray(m.files))nm.files=m.files.filter(function(f){return typeof f==='string';}).map(function(f){return f.slice(0,200);});
       if(m.imgState&&typeof m.imgState==='object'){nm.imgState={};Object.keys(m.imgState).forEach(function(i){var v=m.imgState[i];if(v==='ok'||v==='failed'||v==='pending')nm.imgState[String(i).slice(0,3)]=v;});}
+      if(typeof m.imgPrompt==='string')nm.imgPrompt=m.imgPrompt.slice(0,700);
+      if(typeof m.imgStyle==='string'&&/^[a-z0-9]{2,10}$/.test(m.imgStyle))nm.imgStyle=m.imgStyle;
+      if(typeof m.imgSrc==='string')nm.imgSrc=m.imgSrc.slice(0,500);
       msgs.push(nm);
     });
     var role;
@@ -538,13 +642,15 @@ function sanitizeChats(src){
   return out;
 }
 function cleanSettings(x){
-  var o={temperature:0.7,maxTokens:2048,markdown:true,showImgPreview:true,notify:false};
+  var o={temperature:0.7,maxTokens:2048,markdown:true,showImgPreview:true,notify:false,sound:true,roleTemp:true};
   if(x&&typeof x==='object'){
     if(typeof x.temperature==='number'&&x.temperature>=0&&x.temperature<=1)o.temperature=x.temperature;
     if(typeof x.maxTokens==='number'&&x.maxTokens>=256&&x.maxTokens<=8192)o.maxTokens=Math.round(x.maxTokens);
     if(typeof x.markdown==='boolean')o.markdown=x.markdown;
     if(typeof x.showImgPreview==='boolean')o.showImgPreview=x.showImgPreview;
     if(typeof x.notify==='boolean')o.notify=x.notify;
+    if(typeof x.sound==='boolean')o.sound=x.sound;
+    if(typeof x.roleTemp==='boolean')o.roleTemp=x.roleTemp;
   }
   return o;
 }
@@ -724,9 +830,11 @@ function init(){
   loadKeyFields();loadSettingsUI();
   refreshOpenRouterFreeModels();refreshGeminiModels();refreshGroqModels();
   document.getElementById('sys-textarea').value=globalSys;
-  renderRoleCards();renderChatList();
-  var ids=Object.keys(chats);
-  if(ids.length>0)activateChat(ids[ids.length-1]);else newChat();
+  renderRoleCards();restoreTabs();
+  var ids=Object.keys(chats),want=null;
+  try{want=new URLSearchParams(location.search).get('chat')||sessionStorage.getItem('fc_tab_active');}catch(e){}
+  if(!(want&&chats[want]))want=tabs[tabs.length-1]||ids[ids.length-1];
+  if(want)activateChat(want);else newChat();
   // Delay badge/status update so model-selector is fully set first
   setTimeout(function(){updateModelBadge();updateApiSt();},50);
   document.getElementById('user-input').addEventListener('input',function(){
@@ -775,12 +883,6 @@ function saveRole(){
   closeModal('role-modal');
 }
 
-function getActiveSys(){
-  var chat=chats[activeChatId];
-  var base=(chat&&chat.role&&chat.role.prompt)?chat.role.prompt:globalSys;
-  // Auto-detect language: instruct AI to mirror user's language
-  return base+'\n\nIMPORTANT: Always reply in the SAME language the user used in their latest message (Tagalog, English, Taglish, Cebuano, Spanish, etc.). Match their tone and style.';
-}
 
 function updateRoleInd(){
   var chat=chats[activeChatId];
@@ -800,27 +902,8 @@ function newChat(){
   saveChats();activateChat(id);renderChatList();
 }
 
-function activateChat(id){
-  activeChatId=id;
-  var chat=chats[id];
-  if(chat){
-    var pref=chat.providerPref||getProviderPrefFromValue(chat.model);
-    var sel=document.getElementById('model-selector');
-    sel.value=(pref==='auto')?'auto|auto':pref+'|auto';
-    chat.providerPref=pref;chat.model=sel.value;
-  }
-  if(chat&&chat.role)selectedRoleId=chat.role.id||'default';
-  renderChatList();renderMessages();updateRoleInd();updateApiSt();updateModelBadge();renderRoleCards();
-}
 
-function deleteChat(id,e){
-  e.stopPropagation();delete chats[id];saveChats();
-  var ids=Object.keys(chats);
-  if(ids.length>0)activateChat(ids[ids.length-1]);else newChat();
-  renderChatList();
-}
 
-function clearAllChats(){if(!confirm(tx('Burahin ang LAHAT ng usapan? Hindi na ito mababawi (mag-export muna ng backup kung kailangan).','Delete ALL conversations? This cannot be undone (export a backup first if you need one).')))return;chats={};saveChats();newChat();}
 function pruneImages(onlyOthers){
   var freed=0;
   Object.keys(chats).forEach(function(id){
@@ -867,9 +950,10 @@ function renderChatList(){
     var c=chats[id];
     var rt=c.role&&c.role.id!=='default'?'<span class="ci-role">'+esc(c.role.icon)+'</span>':'';
     var pin='<span class="ci-pin'+(c.pinned?' on':'')+'" onclick="togglePin(\''+id+'\',event)" title="'+esc(tx('I-pin','Pin'))+'">'+(c.pinned?'★':'☆')+'</span>';
-    return '<div class="ci'+(id===activeChatId?' active':'')+(c.pinned?' pinned':'')+'" onclick="activateChat(\''+id+'\');closeSidebar()">'
+    var cst=busy[id]?'<span class="ci-st"><span class="tab-spin" role="img" aria-label="'+esc(tx('Sumasagot...','Replying...'))+'"></span></span>':(unread[id]?'<span class="ci-st"><span class="tab-dot" role="img" aria-label="'+esc(tx('May bagong sagot','New reply'))+'"></span></span>':'');
+    return '<div class="ci'+(id===activeChatId?' active':'')+(c.pinned?' pinned':'')+(unread[id]?' unread':'')+'" onclick="activateChat(\''+id+'\');closeSidebar()">'
       +pin+'<span class="ci-title">'+esc((!c.title||c.title==='New Chat')?tx('Bagong chat','New chat'):c.title)+'</span>'
-      +rt+'<span class="ci-del" role="button" aria-label="'+esc(tx('Burahin','Delete'))+'" title="'+esc(tx('Burahin','Delete'))+'" onclick="deleteChat(\''+id+'\',event)">&#x2715;</span></div>';
+      +cst+rt+'<span class="ci-del" role="button" aria-label="'+esc(tx('Burahin','Delete'))+'" title="'+esc(tx('Burahin','Delete'))+'" onclick="deleteChat(\''+id+'\',event)">&#x2715;</span></div>';
   }).join('')||'<div class="empty-list">'+(q?tx('Walang tugma na chat','No matching chats'):tx('Wala pang usapan','No conversations yet'))+'</div>';
 }
 
@@ -899,33 +983,33 @@ function renderMessages(){
     var rb=role.id!=='default'?'<div class="role-badge-big">'+esc(role.icon||'')+' '+esc(role.name)+' Mode</div>':'';
     var suggs=LANG==='en'?['Explain quantum computing simply','Write a Python hello world','What happened at EDSA People Power?','5 healthy breakfast ideas','Explain recursion with an example','What is a good recipe for dinner?']:['Ipaliwanag nang simple ang quantum computing','Gumawa ng Python hello world','Anong nangyari sa EDSA People Power?','5 healthy breakfast ideas naman','Ipaliwanag ang recursion na may halimbawa','Anong magandang ulam na lutuin ngayon?'];
     area.innerHTML='<div id="empty"><div class="ei">'+logoSvg()+'</div><div class="et">FreeChat AI</div>'+rb
-      +'<div class="es">'+(Object.keys(readKeys()).some(function(k){return k!=='pollinations'&&(apiKeys[k]||'').trim();})?tx('Libre, private, at handa. Mag-type ng mensahe o pumili sa ibaba.','Free, private and ready. Type a message or pick one below.'):tx('Libre at private. Magdagdag muna ng libreng API key sa Mga setting → API key para magsimula.','Free and private. Add a free API key in Settings → API keys to get started.'))+'</div>'
+      +'<div class="es">'+(Object.keys(readKeys()).some(function(k){return k!=='pollinations'&&(apiKeys[k]||'').trim();})?tx('Libre, private, at handa. Mag-type ng mensahe o pumili sa ibaba.','Free, private and ready. Type a message or pick one below.'):tx('Libre at private. Magdagdag muna ng libreng API key sa System → API key para magsimula.','Free and private. Add a free API key in System → API keys to get started.'))+'</div>'
       +'<div class="suggs">'+suggs.map(function(s){
         return '<div class="sg" role="button" tabindex="0" onclick="useSugg(this.textContent)" onkeydown="if(event.key===\'Enter\')useSugg(this.textContent)">'+esc(s)+'</div>';
       }).join('')+'</div></div>';
     return;
   }
   area.innerHTML='<div class="mw">'+personaBannerHtml(chat)+chat.messages.map(function(m,idx){return renderMsg(m,idx);}).join('')+'</div>';
-  scrollBottom();
+  if(isBusy(activeChatId))addTyping();else scrollBottom();
 }
 
 function renderMsg(m,idx){
   var isUser=m.role==='user';
-  var html='';
+  var html='',imgHtml='';
   if(m.images&&m.images.length>0&&settings.showImgPreview)
-    html+=m.images.map(function(img,i){
+    imgHtml+=m.images.map(function(img,i){
       img=safeImgUrl(img);if(!img)return '';
       if(/^https?:/.test(img)){
         var st=(m.imgState&&m.imgState[i])||'pending';
         if(st==='ok')
           // Successfully loaded na dati — direkta na lang i-display, walang
           // ulit na loading wrapper o retry para hindi na ulit mag-request.
-          return '<div class="imgwrap"><img src="'+img+'" class="mc-img" alt="image" data-mi="'+idx+'" data-ii="'+i+'" onload="imgOk(this,true)"><a href="'+img+'" target="_blank" class="ab img-dl" style="display:inline-block;margin-top:5px;font-size:11px;text-decoration:none">&#11015;&#65039; Open / Save Image</a></div>';
+          return '<div class="imgwrap"><img src="'+img+'" class="mc-img" alt="image" data-mi="'+idx+'" data-cid="'+activeChatId+'" data-ii="'+i+'" onload="imgOk(this,true)"><a href="'+img+'" target="_blank" class="ab img-dl" style="display:inline-block;margin-top:5px;font-size:11px;text-decoration:none">&#11015;&#65039; '+tx('I-open / I-save ang image','Open / Save image')+'</a></div>';
         if(st==='failed')
           // Na-fail na dati ang lahat ng auto-retries — wag nang mag-auto-loop
           // ulit, ipakita na lang agad ang manual retry/show buttons.
-          return '<div class="imgwrap"><div class="imgload">&#9888;&#65039; Busy o mabagal ang free image server. Hindi ito text AI. <button class="ab" onclick="imgRetry(this)">&#128260; Retry</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; Show/Open</button></div><img src="'+img+'" class="mc-img" alt="image" style="display:none" data-retries="3" data-mi="'+idx+'" data-ii="'+i+'" onload="imgOk(this)" onerror="imgErr(this)"></div>';
-        return '<div class="imgwrap"><div class="imgload">&#9203; Gumagawa ng image... (maaaring abutin ng 30-60s)</div><img src="'+img+'" class="mc-img" alt="image" style="display:none" data-retries="0" data-mi="'+idx+'" data-ii="'+i+'" onload="imgOk(this)" onerror="imgErr(this)"></div>';
+          return '<div class="imgwrap"><div class="imgload">'+imgBusyHtml()+'</div><img src="'+img+'" class="mc-img" alt="image" style="display:none" data-retries="3" data-mi="'+idx+'" data-cid="'+activeChatId+'" data-ii="'+i+'" onload="imgOk(this)" onerror="imgErr(this)"></div>';
+        return '<div class="imgwrap"><div class="imgload">&#9203; '+tx('Gumagawa ng image... (maaaring abutin ng 30-60s)','Creating your image... (this can take 30-60s)')+'</div><img src="'+img+'" class="mc-img" alt="image" style="display:none" data-retries="0" data-mi="'+idx+'" data-cid="'+activeChatId+'" data-ii="'+i+'" onload="imgOk(this)" onerror="imgErr(this)"></div>';
       }
       return '<img src="'+img+'" class="mc-img" alt="image">';
     }).join('');
@@ -934,6 +1018,7 @@ function renderMsg(m,idx){
   var content=m.content||'';
   if(isUser){html+='<div class="mc">'+esc(content).replace(/\n/g,'<br>')+'</div>';}
   else{html+='<div class="mc">'+(settings.markdown?mdToHtml(content):esc(content).replace(/\n/g,'<br>'))+'</div>';}
+  html=isUser?imgHtml+html:html+imgHtml;
   var mt='';
   if(!isUser&&m.model&&m.model!=='system'){var mparts=m.model.split('|');mt='<span class="mtag">'+esc(mparts[1]||mparts[0])+'</span>';}
   var acts;
@@ -944,7 +1029,7 @@ function renderMsg(m,idx){
   }
   return '<div class="msg" data-idx="'+idx+'"><div class="av '+(isUser?'user':'ai')+'">'+(isUser?tx('Ikaw','You'):logoSvg())+'</div>'
     +'<div class="mb"><div class="mm"><span class="mn">'+(isUser?tx('Ikaw','You'):'AI')+'</span><span class="mt">'+fmtTime(m.time)+'</span>'+mt+'</div>'
-    +html+acts+'</div></div>';
+    +html+acts+(!isUser&&m.imgPrompt?imgMetaHtml(m,idx):'')+'</div></div>';
 }
 
 function addTyping(){
@@ -956,7 +1041,7 @@ function addTyping(){
     +'<div class="dots"><span></span><span></span><span></span></div></div>';
   w.appendChild(el);scrollBottom();
 }
-function remTyping(){var el=document.getElementById('typing-msg');if(el)el.remove();notifyAIDone();}
+function remTyping(){var el=document.getElementById('typing-msg');if(el)el.remove();}
 
 function handleFiles(files){
   for(var i=0;i<files.length;i++){
@@ -1032,8 +1117,8 @@ function modelSupportsVision(provider,model){
 function detectTaskIntent(text){
   var raw=(text||'');
   var t=raw.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,' ').replace(/[^a-z0-9\s"'_-]/g,' ').replace(/\s+/g,' ').trim();
-  var VISUAL=/\b(image|picture|larawan|photo|art|logo|illustration|drawing|poster|banner|icon|anime|cartoon|character|avatar|artwork|sticker|wallpaper|badge|mascot|boy|girl|chibi|kawaii|cute)\b/;
-  var ACTION=/\b(generate|create|draw|make|gawa|gumawa|gawan|paki-?gawa|pakigawa|i-?generate|ipinta|paint|design|i-?design|illustrate|render)\b/;
+  var VISUAL=/\b(litrato|retrato|portrait|guhit|ilustrasyon|painting|infographic|thumbnail|image|picture|larawan|photo|art|logo|illustration|drawing|poster|banner|icon|anime|cartoon|character|avatar|artwork|sticker|wallpaper|badge|mascot|boy|girl|chibi|kawaii|cute)\b/;
+  var ACTION=/\b(iguhit|guhitan|pakiguhit|generate|create|draw|make|gawa|gumawa|gawan|paki-?gawa|pakigawa|i-?generate|ipinta|paint|design|i-?design|illustrate|render)\b/;
   if(/\b(prompt|negative prompt|caption|explain|ipaliwanag|describe|ano ang)\b/.test(t) && !ACTION.test(t)) return null;
   if(forceImageMode) return 'image-gen';
   if(ACTION.test(t) && VISUAL.test(t)) return 'image-gen';
@@ -1093,7 +1178,7 @@ async function generateImageFree(prompt){
   var pk=(apiKeys.pollinations||'').trim(),ork=(apiKeys.openrouter||'').trim();
   if(!pk){
     if(ork)return await generateImageOpenRouter(prompt,ork);
-    throw new Error(tx('Kailangan ng Pollinations key (o OpenRouter key) para gumawa ng image. I-set sa Settings → API keys.','An image key is needed (Pollinations or OpenRouter). Add one in Settings → API keys.'));
+    throw new Error(tx('Kailangan ng Pollinations key (o OpenRouter key) para gumawa ng image. I-set sa System → API keys.','An image key is needed (Pollinations or OpenRouter). Add one in System → API keys.'));
   }
   var seed=Math.floor(Math.random()*1000000000);
   var enc=encodeURIComponent(prompt);
@@ -1113,7 +1198,7 @@ async function generateImageFree(prompt){
 function setImgState(img,state){
   var mi=img.getAttribute('data-mi'),ii=img.getAttribute('data-ii');
   if(mi==null||ii==null)return;
-  var chat=chats[activeChatId];
+  var chat=chats[img.getAttribute('data-cid')||activeChatId];
   if(!chat||!chat.messages[parseInt(mi,10)])return;
   var m=chat.messages[parseInt(mi,10)];
   if(!m.imgState)m.imgState={};
@@ -1131,7 +1216,7 @@ function imgOk(img,alreadyOk){
     var dl=document.createElement('a');
     dl.href=img.src;dl.target='_blank';dl.className='ab img-dl';
     dl.style.cssText='display:inline-block;margin-top:5px;font-size:11px;text-decoration:none';
-    dl.innerHTML='&#11015;&#65039; Open / Save Image';
+    dl.innerHTML='&#11015;&#65039; '+tx('I-open / I-save ang image','Open / Save image');
     img.parentElement.appendChild(dl);
   }
 }
@@ -1150,7 +1235,7 @@ function forceShowImage(btn){
   var img=w.querySelector('img');
   var l=w.querySelector('.imgload');
   if(img){img.style.display='block';img.src=imgNewSeed(img.src,parseInt(img.getAttribute('data-retries')||'0',10)+1);}
-  if(l)l.innerHTML='&#9203; Binubuksan ulit ang image URL... kung blank pa rin, i-click ang Open / Save Image.';
+  if(l)l.innerHTML='&#9203; '+tx('Binubuksan ulit ang image... kung blank pa rin, i-click ang I-open / I-save ang image.','Opening the image again... if it is still blank, click Open / Save image.');
 }
 function imgErr(img){
   var r=parseInt(img.getAttribute('data-retries')||'0',10);
@@ -1163,11 +1248,11 @@ function imgErr(img){
       return;
     }
     setImgState(img,'failed');
-    if(l)l.innerHTML='&#9888;&#65039; Busy o mabagal ang free image server. Hindi ito text AI. <button class="ab" onclick="imgRetry(this)">&#128260; Retry</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; Show/Open</button>';
+    if(l)l.innerHTML=imgBusyHtml();
     return;
   }
   var delay=[3,8,15][r];
-  if(l)l.innerHTML='&#9203; Busy ang free image server &mdash; auto-retry sa '+delay+'s... (attempt '+(r+1)+'/3)';
+  if(l)l.innerHTML='&#9203; '+tx('Busy ang free image server. Auto-retry sa '+delay+'s... (subok '+(r+1)+'/3)','The free image server is busy. Retrying in '+delay+'s... (attempt '+(r+1)+'/3)');
   setTimeout(function(){img.setAttribute('data-retries',String(r+1));img.src=imgNewSeed(img.src,r+1);},delay*1000);
 }
 // Kapag ubos na ang 3 retries ng Pollinations at may OpenRouter key, subukan
@@ -1177,27 +1262,27 @@ async function imgFallbackToOpenRouter(img){
   var mi=parseInt(img.getAttribute('data-mi'),10);
   var chat=chats[activeChatId];
   var l=img.parentElement.querySelector('.imgload');
-  if(!chat||!chat.messages[mi]){setImgState(img,'failed');if(l)l.innerHTML='&#9888;&#65039; Busy o mabagal ang free image server. <button class="ab" onclick="imgRetry(this)">&#128260; Retry</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; Show/Open</button>';return;}
+  if(!chat||!chat.messages[mi]){setImgState(img,'failed');if(l)l.innerHTML=imgBusyHtml();return;}
   var prompt='';
   for(var u=mi-1;u>=0;u--){if(chat.messages[u].role==='user'){prompt=chat.messages[u].content;break;}}
   var orKey=apiKeys.openrouter.trim();
-  if(!prompt){setImgState(img,'failed');if(l)l.innerHTML='&#9888;&#65039; Busy o mabagal ang free image server. <button class="ab" onclick="imgRetry(this)">&#128260; Retry</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; Show/Open</button>';return;}
-  if(l)l.innerHTML='&#9203; Busy si Pollinations &mdash; sumusubok sa OpenRouter (Gemini image) bilang fallback...';
+  if(!prompt){setImgState(img,'failed');if(l)l.innerHTML=imgBusyHtml();return;}
+  if(l)l.innerHTML='&#9203; '+tx('Busy si Pollinations. Sinusubukan ang OpenRouter (Gemini image) bilang fallback...','Pollinations is busy. Trying OpenRouter (Gemini image) as a fallback...');
   try{
     var gen=await generateImageOpenRouter(prompt,orKey);
     setImgState(img,'failed');
-    chat.messages.push({role:'assistant',content:'Here is your image:\n\n_(Busy si Pollinations — auto-fallback sa OpenRouter/Gemini image model.)_',images:gen.images,time:Date.now(),model:'image|'+(gen.model||'openrouter')});
+    chat.messages.push({role:'assistant',content:tx('Heto ang image mo:','Here is your image:')+'\n\n_('+tx('Busy si Pollinations. Awtomatikong lumipat sa OpenRouter/Gemini image model.','Pollinations was busy, so this used the OpenRouter/Gemini image model.')+')_',images:gen.images,time:Date.now(),model:'image|'+(gen.model||'openrouter')});
     saveChats();renderMessages();
   }catch(err){
     setImgState(img,'failed');
-    if(l)l.innerHTML='&#9888;&#65039; Busy si Pollinations at nag-fail din ang OpenRouter fallback (`'+esc((err.message||String(err)).slice(0,120))+'`). <button class="ab" onclick="imgRetry(this)">&#128260; Retry Pollinations</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; Show/Open</button>';
+    if(l)l.innerHTML='&#9888;&#65039; '+tx('Busy si Pollinations at pumalya rin ang OpenRouter fallback (','Pollinations is busy and the OpenRouter fallback failed too (')+'`'+esc((err.message||String(err)).slice(0,120))+'`). <button class="ab" onclick="imgRetry(this)">&#128260; Retry Pollinations</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; Show/Open</button>';
   }
 }
 function imgRetry(btn){
   var w=btn.closest('.imgwrap');var img=w.querySelector('img');
   img.setAttribute('data-retries','0');
   setImgState(img,'pending');
-  w.querySelector('.imgload').innerHTML='&#9203; Loading...';
+  w.querySelector('.imgload').innerHTML='&#9203; '+tx('Naglo-load...','Loading...');
   img.src=imgNewSeed(img.src,0);
 }
 
@@ -1244,35 +1329,77 @@ function friendlyError(emsg,kind,orTried){
   var raw='\n\n🔍 **'+tx('Raw error','Raw error')+':** `'+emsg.replace(/`/g,"'").slice(0,300)+'`';
   if(/429|quota|rate.?limit|exceeded/i.test(emsg)){
     var rm=emsg.match(/retry in ([0-9.]+)s/i),ri=rm?(tx(' Subukan ulit pagkatapos ng **',' Try again in **')+Math.ceil(parseFloat(rm[1]))+tx(' segundo**.',' seconds**.')):'';
-    return '⏳ **'+tx('Naabot ang quota o rate limit.','Quota or rate limit reached.')+'**'+ri+'\n\n'+tx('Maghintay ng mga 1 minuto at subukan ulit, o magdagdag ng key ng ibang provider sa Mga setting → API key para awtomatikong lumipat.','Wait about a minute and try again, or add a key for another provider in Settings → API keys so it can fall back automatically.');
+    return '⏳ **'+tx('Naabot ang quota o rate limit.','Quota or rate limit reached.')+'**'+ri+'\n\n'+tx('Maghintay ng mga 1 minuto at subukan ulit, o magdagdag ng key ng ibang provider sa System → API key para awtomatikong lumipat.','Wait about a minute and try again, or add a key for another provider in System → API keys so it can fall back automatically.');
   }
   if(/401|403|invalid.?key|api.?key|unauthor/i.test(emsg)&&!/no api key/i.test(emsg)){
-    return '🔑 **'+tx('Invalid o expired ang API key.','The API key is invalid or expired.')+'**\n\n'+tx('I-update ang key sa Mga setting → API key.','Update the key in Settings → API keys.')+raw;
+    return '🔑 **'+tx('Invalid o expired ang API key.','The API key is invalid or expired.')+'**\n\n'+tx('I-update ang key sa System → API key.','Update the key in System → API keys.')+raw;
   }
   if(/failed.to.fetch|network|cors|abort|timed? ?out|load failed/i.test(emsg)){
     return '📡 **'+tx('Network error o masyadong matagal.','Network error or timeout.')+'**\n\n'+tx('I-check ang internet connection o ad blocker, at subukan ulit.','Check your internet connection or ad blocker, then try again.')+raw;
   }
-  if(/no api key/i.test(emsg))return '🔑 **'+tx('Walang API key.','No API key.')+'** '+tx('Magdagdag ng key sa Mga setting → API key.','Add a key in Settings → API keys.');
+  if(/no api key/i.test(emsg))return '🔑 **'+tx('Walang API key.','No API key.')+'** '+tx('Magdagdag ng key sa System → API key.','Add a key in System → API keys.');
   return '⚠️ **'+(kind==='vision'?tx('Hindi nabasa ang image.','Could not read the image.'):tx('Hindi nakasagot ang AI.','The AI could not answer.'))+'**'+raw+'\n\n💡 '+tx('I-check ang API key sa Mga setting o subukan ulit.','Check the API key in Settings or try again.');
 }
-function resetBusy(){isLoading=false;var b=document.getElementById('send-btn');if(b)b.disabled=false;try{remTyping();}catch(e){}}
-async function sendMessage(){
-  if(isLoading)return;
-  try{await sendMessageInner();}
-  catch(err){
-    var c=chats[activeChatId];
-    if(c){c.messages.push({role:'assistant',content:friendlyError(err&&err.message,'text'),time:Date.now(),model:'system'});try{saveChats();renderMessages();}catch(e){}}
-    setSt('err','Error');
-  }finally{resetBusy();}
+// ===== v1.2.0: every chat has its own busy state, so several chats can wait for replies at the same time =====
+var busy={},unread={},chatSt={},tabs=[],runTok={},RUN=0,drafts={},pendingByChat={},_baseTitle=document.title||'FreeChat AI';
+function isBusy(id){return !!(id&&busy[id]);}
+function anyBusy(){return Object.keys(busy).some(function(k){return busy[k];});}
+function stFor(cid,s,t){chatSt[cid]={s:s,t:t};if(cid===activeChatId)setSt(s,t);}
+function toastFor(cid,msg,type){if(cid===activeChatId)showToast(msg,type);}
+function chatLabel(id){var c=chats[id];return (!c||!c.title||c.title==='New Chat')?tx('Bagong chat','New chat'):c.title;}
+function plainSnippet(t){return String(t||'').replace(/```[\s\S]*?```/g,' ').replace(/[#*_`>|~\[\]]/g,'').replace(/\s+/g,' ').trim().slice(0,110);}
+function stale(cid,rid){return runTok[cid]!==rid||!busy[cid];}
+function stopChat(cid){
+  if(!isBusy(cid))return;
+  busy[cid]=false;runTok[cid]=0;delete chatSt[cid];
+  try{saveChats();}catch(e){}
+  if(cid===activeChatId){renderMessages();showToast(tx('Itinigil ang sagot.','Reply stopped.'),'');}
+  syncBusyUI();
 }
-async function sendMessageInner(){
+function syncBusyUI(){
+  var id=activeChatId,b=document.getElementById('send-btn'),bs=isBusy(id);
+  if(b){
+    b.disabled=false;b.classList.toggle('stop',bs);
+    var mode=bs?'stop':'send';
+    if(b.getAttribute('data-mode')!==mode){b.setAttribute('data-mode',mode);b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+(bs?'stop':'send')+'"/></svg>';}
+    var lab=bs?tx('Itigil ang sagot','Stop the reply'):tx('Ipadala','Send');b.title=lab;b.setAttribute('aria-label',lab);
+  }
+  var st=chatSt[id];
+  if(st&&(isBusy(id)||st.s==='err'))setSt(st.s,st.t);else updateApiSt();
+  renderTabs();renderChatList();updateTitleBadge();
+}
+function chatSeen(cid){return cid===activeChatId&&document.visibilityState==='visible'&&(typeof document.hasFocus!=='function'||document.hasFocus());}
+function startBusy(cid,t){busy[cid]=true;runTok[cid]=++RUN;stFor(cid,'thinking',t||'...');if(cid===activeChatId)renderMessages();syncBusyUI();}
+function finishChat(cid,kind,snippet){
+  busy[cid]=false;
+  var chat=chats[cid];
+  if(!chat){delete chatSt[cid];syncBusyUI();return;}
+  try{saveChats();}catch(e){}
+  var seen=chatSeen(cid);
+  if(kind==='error')chatSt[cid]={s:'err',t:'Error'};else delete chatSt[cid];
+  if(cid===activeChatId)renderMessages();
+  if(!seen){unread[cid]=(unread[cid]||0)+1;raiseAlert(cid,kind,snippet);}
+  syncBusyUI();
+}
+async function sendMessage(){
+  var cid=activeChatId;
+  if(!cid)return;
+  if(isBusy(cid)){stopChat(cid);return;}
+  audioCtx();
+  try{await sendMessageInner(cid);}
+  catch(err){
+    var c=chats[cid];
+    if(c)c.messages.push({role:'assistant',content:friendlyError(err&&err.message,'text'),time:Date.now(),model:'system'});
+    if(isBusy(cid))finishChat(cid,'error');
+    else{try{saveChats();if(cid===activeChatId)renderMessages();}catch(e){}}
+  }
+}
+async function sendMessageInner(cid){
   var input=document.getElementById('user-input');
   var text=input.value.trim();
   if(!text&&pendingFiles.length===0)return;
-
-  // Always re-read keys from localStorage (fixes stale key issue)
   apiKeys=readKeys();
-
+  var chat=chats[cid];if(!chat)return;
   var providerPref=getSelectedProviderPreference();
   var images=pendingFiles.filter(function(f){return f.type==='image';});
   var textFiles=pendingFiles.filter(function(f){return f.type==='text';});
@@ -1280,148 +1407,146 @@ async function sendMessageInner(){
   var firstModel=null,provider='',model='',modelVal='image|auto';
   if(!(intent==='image-gen'&&images.length===0)){
     firstModel=getFirstAvailableModel(providerPref,false);
-    if(!firstModel){showToast(tx('Walang API key! I-set sa Mga setting.','No API key! Set one in Settings.'),'error');openModal('api-modal');return;}
+    if(!firstModel){showToast(tx('Walang API key! I-set sa System → API key.','No API key! Set one in System → API keys.'),'error');openModal('api-modal');return;}
     provider=firstModel.provider;model=firstModel.model;modelVal=getModelKey(provider,model);
   }
   pendingFiles=[];renderPreviews();
   input.value='';autoResize(input);
   document.getElementById('char-count').textContent=cc(0);
-  var chat=chats[activeChatId];
   chat.model=document.getElementById('model-selector').value;chat.providerPref=providerPref;chat.lastModel=modelVal;
   var userMsg={role:'user',content:text||(images.length?'Please analyze this image and describe what you see.':'[See attached file]'),time:Date.now()};
   if(images.length>0)userMsg.images=images.map(function(x){return x.dataUrl;});
   if(textFiles.length>0)userMsg.files=textFiles.map(function(x){return x.name;});
   chat.messages.push(userMsg);
-  renderMessages();
-  updateChatTitle(activeChatId,text||images[0]&&images[0].name||'File');
+  updateChatTitle(cid,text||images[0]&&images[0].name||'File');
   saveChats();
-  isLoading=true;document.getElementById('send-btn').disabled=true;setSt('thinking','...');addTyping();
+  startBusy(cid,'...');
 
-  // ====== AUTO TASK ROUTER ======
-
-  // (1) IMAGE GENERATION intent — direct Pollinations path, bypassing text models completely
-  if(intent==='image-gen' && images.length===0){
-    showToast(tx('🎨 Gumagawa ng image...','🎨 Generating an image...'),'success');
-    try{
-      setSt('thinking','Free image gen (Pollinations)...');
-      var gen=await generateImageFree(text);
-      remTyping();
-      var note=tx('Heto ang image mo:','Here is your image:')+'\n\n_('+tx('Gawa ng Pollinations.ai — hindi ginamit ang text AI.','Made via Pollinations.ai — the text AI was not used.')+')_';
-      chat.messages.push({role:'assistant',content:note,images:gen.images,time:Date.now(),model:'image|'+(gen.model||'image-gen')});
-      saveChats();renderMessages();setSt('ok','Ready');
-    }catch(err){
-      remTyping();
-      chat.messages.push({role:'assistant',content:'⚠️ '+tx('Hindi nagawa ang image: ','Image generation failed: ')+(err.message||err),time:Date.now(),model:'system'});
-      saveChats();renderMessages();setSt('err','Error');
-    }
+  // (1) IMAGE GENERATION
+  if(intent==='image-gen'&&images.length===0){
     setImageMode(false);
-    isLoading=false;document.getElementById('send-btn').disabled=false;input.focus();return;
+    await runImageJob(cid,chat,{text:text,orig:text});
+    return;
   }
-
-  // (2) IMAGE ATTACHED — must use a vision model
+  // (2) IMAGE ATTACHED: needs a vision model
   if(images.length>0){
-    if(!modelSupportsVision(provider,model)){
-      var v=findVisionModel(providerPref);
-      if(v){
-        provider=v.provider;model=v.model;modelVal=provider+'|'+model;
-        setActiveModel(provider,model);
-        showToast(tx('👁 Lumipat sa vision model: ','👁 Switched to a vision model: ')+v.label,'success');
-      }else{
-        remTyping();
-        chat.messages.push({role:'assistant',content:'⚠️ **'+tx('Kailangan ng vision model para mabasa ang image.','A vision model is needed to read the image.')+'**\n\n'+tx('Magdagdag ng **Gemini API key** sa Mga setting → API key para ma-enable ang pagbasa ng image.','Add a **Gemini API key** in Settings → API keys to enable image reading.'),time:Date.now(),model:'system'});
-        saveChats();renderMessages();setSt('warn','Need Gemini key');
-        isLoading=false;document.getElementById('send-btn').disabled=false;input.focus();return;
-      }
-    }
-    // For image requests, only try vision-capable models (no text-only fallback)
-    var curKey=apiKeys[provider];
-    if(!curKey||!curKey.trim()){
-      remTyping();
-      chat.messages.push({role:'assistant',content:'⚠️ **'+tx('Walang API key para sa vision model','No API key for the vision model')+' ('+provider+').**\n\n'+tx('I-set ang Gemini key sa Mga setting → API key.','Set the Gemini key in Settings → API keys.'),time:Date.now(),model:'system'});
-      saveChats();renderMessages();setSt('err','No key');
-      isLoading=false;document.getElementById('send-btn').disabled=false;input.focus();return;
-    }
-    // Try vision-capable models using the selected provider first, then automatic provider fallback.
-    var visionQueue=getFallbackQueue(providerPref,true).map(function(m){return {provider:m.provider,model:m.model,key:apiKeys[m.provider],label:m.label};});
-    var imgSuccess=false, imgLastErr='', imgFirstErr='', imgUsedModel='', orTried=false, orLastErr='';
-    for(var vi=0;vi<visionQueue.length;vi++){
-      var vq=visionQueue[vi];
-      if(!vq.key||!vq.key.trim())continue;
-      if(vq.provider==='openrouter') orTried=true;
-      try{
-        if(vi>0) showToast(tx('⚡ Sinusubukan ang ','⚡ Trying ')+vq.label+'...','');
-        setSt('thinking',vi===0?'Reading image...':tx('Sinusubukan: ','Trying: ')+vq.label+'...');
-        var resp=await callAI(vq.provider,vq.model,chat.messages,vq.key.trim(),images,textFiles);
-        imgUsedModel=vq.provider+'|'+vq.model;noteOk(vq.provider,vq.model);
-        remTyping();
-        if(vi>0) showToast(tx('✅ Sumagot via ','✅ Replied via ')+vq.label,'success');
-        chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:imgUsedModel});
-        saveChats();renderMessages();setSt('ok','Ready');imgSuccess=true;break;
-      }catch(e){
-        var em=e.message||String(e);
-        noteFail(vq.provider,vq.model,em);
-        // Skip dead/unavailable models (404 / no endpoints) so they don't mask the real error
-        if(/404|no endpoints/i.test(em)){ if(looksGone(em))markDead(vq.model); continue; }
-        imgLastErr=em;
-        if(vq.provider==='openrouter') orLastErr=em;
-        if(!imgFirstErr) imgFirstErr=em;
-        // Stop only for auth errors on the currently selected provider; still allow Gemini -> OpenRouter fallback
-        if(/401|403|invalid.?key/i.test(em) && vq.provider===provider) break;
-        continue;
-      }
-    }
-    // If OpenRouter was configured and tried, show its real failure instead of the earlier Gemini quota.
-    // Otherwise keep the first meaningful error, which is usually the Gemini quota/rate-limit root cause.
-    if(orLastErr) imgLastErr=orLastErr;
-    else if(imgFirstErr) imgLastErr=imgFirstErr;
-    if(!imgSuccess){
-      remTyping();
-      var emsg=imgLastErr||'Unknown image-reading error';
-      var friendlyMsg=friendlyError(emsg,'vision',orTried);
-      chat.messages.push({role:'assistant',content:friendlyMsg,time:Date.now(),model:provider+'|'+model});
-      saveChats();renderMessages();setSt('err','Error');
-    }
-    isLoading=false;document.getElementById('send-btn').disabled=false;input.focus();return;
+    await runVisionJob(cid,chat,provider,model,providerPref,images,textFiles);
+    return;
   }
+  // (3) TEXT ONLY
+  await runTextQueue(cid,chat,getFallbackQueue(providerPref,false),textFiles);
+}
 
-  // (3) TEXT-ONLY: selected provider first, then automatic fallback across all configured providers
-  var textQueue=getFallbackQueue(providerPref,false);
-  var lastError='', succeeded=false, currentProvider=provider, currentModel=model;
-
-  for(var qi=0;qi<textQueue.length;qi++) {
-    var q=textQueue[qi];currentProvider=q.provider;currentModel=q.model;
+async function runTextQueue(cid,chat,queue,textFiles){
+  var lastError='',cp='',cm='',rid=runTok[cid];
+  for(var qi=0;qi<queue.length;qi++){
+    var q=queue[qi];cp=q.provider;cm=q.model;
     try{
-      var curKey=apiKeys[currentProvider];
-      if(!curKey || !curKey.trim()) throw new Error('No API key for '+currentProvider);
-      setSt('thinking',(qi===0?tx('Nag-iisip','Thinking'):tx('Sinusubukan ang ','Trying ')+(PROVIDER_LABELS[currentProvider]||currentProvider))+'...');
-      var resp=await callAI(currentProvider,currentModel,chat.messages,curKey.trim(),[],textFiles);
-      remTyping();
-      var usedModel=currentProvider+'|'+currentModel;
-      if(qi>0) showToast(tx('Awtomatikong lumipat: ','Auto fallback: ')+(q.label||currentModel),'success');
-      chat.lastModel=usedModel;noteOk(currentProvider,currentModel);
-      chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:usedModel});
-      saveChats();renderMessages();setSt('ok','Ready');
-      succeeded=true;break;
-    }catch(err){
-      lastError=err.message||String(err)||'Unknown error';
-      noteFail(currentProvider,currentModel,lastError);
+      var key=apiKeys[cp];if(!key||!key.trim())throw new Error('No API key for '+cp);
+      stFor(cid,'thinking',(qi===0?tx('Nag-iisip','Thinking'):tx('Sinusubukan ang ','Trying ')+(PROVIDER_LABELS[cp]||cp))+'...');
+      var resp=await callAI(cp,cm,chat.messages,key.trim(),[],textFiles||[],cid);
+      if(stale(cid,rid))return false;
+      var used=cp+'|'+cm;
+      if(qi>0)toastFor(cid,tx('Awtomatikong lumipat: ','Auto fallback: ')+(q.label||cm),'success');
+      noteOk(cp,cm);chat.lastModel=used;
+      chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:used});
+      finishChat(cid,'ok',plainSnippet(resp));
+      return true;
+    }catch(err){lastError=err.message||String(err)||'Unknown error';noteFail(cp,cm,lastError);if(stale(cid,rid))return false;}
+  }
+  if(stale(cid,rid))return false;
+  chat.messages.push({role:'assistant',content:friendlyError(lastError,'text'),time:Date.now(),model:'system'});
+  toastFor(cid,tx('May error. Tingnan ang chat.','Something went wrong. See the chat.'),'error');
+  finishChat(cid,'error');
+  return false;
+}
+
+async function runVisionJob(cid,chat,provider,model,providerPref,images,textFiles){
+  if(!modelSupportsVision(provider,model)){
+    var v=findVisionModel(providerPref);
+    if(v){
+      provider=v.provider;model=v.model;
+      if(cid===activeChatId)setActiveModel(provider,model);
+      toastFor(cid,tx('Lumipat sa vision model: ','Switched to a vision model: ')+v.label,'success');
+    }else{
+      chat.messages.push({role:'assistant',content:'⚠️ **'+tx('Kailangan ng vision model para mabasa ang image.','A vision model is needed to read the image.')+'**\n\n'+tx('Magdagdag ng **Gemini API key** sa System → API key para ma-enable ang pagbasa ng image.','Add a **Gemini API key** in System → API keys to enable image reading.'),time:Date.now(),model:'system'});
+      finishChat(cid,'error');return;
+    }
+  }
+  var curKey=apiKeys[provider];
+  if(!curKey||!curKey.trim()){
+    chat.messages.push({role:'assistant',content:'⚠️ **'+tx('Walang API key para sa vision model','No API key for the vision model')+' ('+provider+').**\n\n'+tx('I-set ang Gemini key sa System → API key.','Set the Gemini key in System → API keys.'),time:Date.now(),model:'system'});
+    finishChat(cid,'error');return;
+  }
+  var visionQueue=getFallbackQueue(providerPref,true).map(function(m){return {provider:m.provider,model:m.model,key:apiKeys[m.provider],label:m.label};});
+  var done=false,lastErr='',firstErr='',orTried=false,orLastErr='',rid=runTok[cid];
+  for(var vi=0;vi<visionQueue.length;vi++){
+    var vq=visionQueue[vi];
+    if(!vq.key||!vq.key.trim())continue;
+    if(vq.provider==='openrouter')orTried=true;
+    try{
+      if(vi>0)toastFor(cid,tx('Sinusubukan ang ','Trying ')+vq.label+'...','');
+      stFor(cid,'thinking',vi===0?'Reading image...':tx('Sinusubukan: ','Trying: ')+vq.label+'...');
+      var resp=await callAI(vq.provider,vq.model,chat.messages,vq.key.trim(),images,textFiles,cid);
+      if(stale(cid,rid))return;
+      var used=vq.provider+'|'+vq.model;noteOk(vq.provider,vq.model);
+      chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:used});
+      finishChat(cid,'ok',plainSnippet(resp));done=true;break;
+    }catch(e){
+      var em=e.message||String(e);
+      noteFail(vq.provider,vq.model,em);
+      if(stale(cid,rid))return;
+      if(/404|no endpoints/i.test(em)){if(looksGone(em))markDead(vq.model);continue;}
+      lastErr=em;
+      if(vq.provider==='openrouter')orLastErr=em;
+      if(!firstErr)firstErr=em;
+      if(/401|403|invalid.?key/i.test(em)&&vq.provider===provider)break;
       continue;
     }
   }
-  if(!succeeded) {
-    remTyping();
-    var friendlyErr=friendlyError(lastError,'text');
-    chat.messages.push({role:'assistant',content:friendlyErr,time:Date.now(),model:currentProvider+'|'+currentModel});
-    saveChats();renderMessages();setSt('err','Error');
-    showToast(tx('May error. Tingnan ang chat.','Something went wrong. See the chat.'),'error');
+  if(!done&&!stale(cid,rid)){
+    if(orLastErr)lastErr=orLastErr;else if(firstErr)lastErr=firstErr;
+    chat.messages.push({role:'assistant',content:friendlyError(lastErr||'Unknown image-reading error','vision',orTried),time:Date.now(),model:'system'});
+    finishChat(cid,'error');
   }
-  isLoading=false;document.getElementById('send-btn').disabled=false;input.focus();
 }
 
-async function callAI(provider,model,messages,key,images,textFiles){
+async function regenSend(cid){
+  cid=cid||activeChatId;var chat=chats[cid];
+  if(!chat||isBusy(cid))return;
+  try{await regenSendInner(cid,chat);}
+  catch(err){chat.messages.push({role:'assistant',content:friendlyError(err&&err.message,'text'),time:Date.now(),model:'system'});if(isBusy(cid))finishChat(cid,'error');else{try{saveChats();if(cid===activeChatId)renderMessages();}catch(e){}}}
+}
+async function regenSendInner(cid,chat){
+  apiKeys=readKeys();
+  var lastUser=null;
+  for(var u=chat.messages.length-1;u>=0;u--){if(chat.messages[u].role==='user'){lastUser=chat.messages[u];break;}}
+  if(lastUser&&!lastUser.images&&detectTaskIntent(lastUser.content)==='image-gen'){
+    startBusy(cid,'Free image gen (Pollinations)...');
+    await runImageJob(cid,chat,{text:lastUser.content,orig:lastUser.content,regen:true});
+    return;
+  }
+  var pref=chat.providerPref||getSelectedProviderPreference();
+  var queue=getFallbackQueue(pref,false);
+  if(!queue.length){showToast(tx('Walang API key!','No API key!'),'error');openModal('api-modal');return;}
+  startBusy(cid,'...');
+  await runTextQueue(cid,chat,queue,[]);
+}
+function regenMsg(){
+  var cid=activeChatId,chat=chats[cid];
+  if(!chat||isBusy(cid)||chat.messages.length<2)return;
+  var last=chat.messages[chat.messages.length-1];
+  if(last.role==='assistant'&&last.imgPrompt){regenImage(chat.messages.length-1);return;}
+  apiKeys=readKeys();
+  if(!getFallbackQueue(chat.providerPref||getSelectedProviderPreference(),false).length){showToast(tx('Walang API key!','No API key!'),'error');openModal('api-modal');return;}
+  if(last.role==='assistant')chat.messages.pop();
+  saveChats();renderMessages();regenSend(cid);
+}
+
+async function callAI(provider,model,messages,key,images,textFiles,cid,sysOv,tempOv,maxOv){
   messages=messages.filter(function(m){return m.model!=='system'&&(m.content||m.role==='user');}); // keep error notices out of the AI's context
   if(messages.length>24){messages=messages.slice(-24);while(messages.length>1&&messages[0].role!=='user')messages.shift();} // long chats: send only the latest turns (faster, cheaper)
-  var sys=getActiveSys(),temp=parseFloat(settings.temperature),maxTok=parseInt(settings.maxTokens);
+  var sys=sysOv||getActiveSys(cid),temp=(tempOv!=null)?tempOv:roleTemp(cid),maxTok=(maxOv!=null)?maxOv:parseInt(settings.maxTokens);
   if(provider==='groq')return callGroq(model,messages,key,sys,temp,maxTok,images,textFiles);
   if(provider==='gemini')return callGemini(model,messages,key,sys,temp,maxTok,images,textFiles);
   if(provider==='openrouter')return callOpenRouter(model,messages,key,sys,temp,maxTok,images,textFiles);
@@ -1605,62 +1730,12 @@ function inlineMd(s){
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function scrollBottom(){var a=document.getElementById('chat-area');setTimeout(function(){a.scrollTop=a.scrollHeight;},20);}
-function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();}}
+function handleKey(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!isBusy(activeChatId))sendMessage();}}
 function autoResize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,130)+'px';}
 function useSugg(text){var inp=document.getElementById('user-input');inp.value=text;autoResize(inp);document.getElementById('char-count').textContent=cc(text.length);sendMessage();}
 function fmtTime(ts){return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
 function copyMsg(btn){var c=btn.closest('.mb').querySelector('.mc').innerText;(navigator.clipboard?navigator.clipboard.writeText(c):Promise.reject()).then(function(){btn.textContent=tx('Na-copy!','Copied!');setTimeout(function(){btn.textContent=tx('Kopyahin','Copy');},1500);},function(){showToast(tx('Hindi ma-copy. Pindutin nang matagal para pumili.','Could not copy. Select the text manually.'),'error');});}
 function copyCode(btn){(navigator.clipboard?navigator.clipboard.writeText(btn.nextElementSibling.innerText):Promise.reject()).then(function(){btn.textContent=tx('Na-copy!','Copied!');setTimeout(function(){btn.textContent=tx('Kopyahin','Copy');},1500);},function(){showToast(tx('Hindi ma-copy.','Could not copy.'),'error');});}
-
-function regenMsg(){
-  if(isLoading)return;
-  var chat=chats[activeChatId];if(!chat||chat.messages.length<2)return;
-  if(chat.messages[chat.messages.length-1].role==='assistant')chat.messages.pop();
-  saveChats();renderMessages();regenSend();
-}
-async function regenSend(){
-  if(isLoading)return;
-  try{await regenSendInner();}
-  catch(err){var c=chats[activeChatId];if(c){c.messages.push({role:'assistant',content:friendlyError(err&&err.message,'text'),time:Date.now(),model:'system'});try{saveChats();renderMessages();}catch(e){}}setSt('err','Error');}
-  finally{resetBusy();}
-}
-async function regenSendInner(){
-  var chat=chats[activeChatId];apiKeys=readKeys();
-  var lastUser=null;
-  for(var u=chat.messages.length-1;u>=0;u--){if(chat.messages[u].role==='user'){lastUser=chat.messages[u];break;}}
-  var regenIntent=lastUser&&!lastUser.images&&detectTaskIntent(lastUser.content)==='image-gen';
-  if(regenIntent){
-    isLoading=true;document.getElementById('send-btn').disabled=true;setSt('thinking','Free image gen (Pollinations)...');addTyping();
-    try{
-      var gen=await generateImageFree(lastUser.content);
-      remTyping();chat.lastModel='image|'+(gen.model||'image-gen');
-      chat.messages.push({role:'assistant',content:tx('Heto ang bagong image:','Here is your regenerated image:')+'\n\n_('+tx('Gawa ng Pollinations — hindi ginamit ang text AI.','Made via Pollinations — the text AI was not used.')+')_',images:gen.images,time:Date.now(),model:chat.lastModel});
-      saveChats();renderMessages();setSt('ok','Ready');
-    }catch(err){
-      remTyping();chat.messages.push({role:'assistant',content:'⚠️ '+tx('Hindi nagawa ulit ang image: ','Image regeneration failed: ')+(err.message||err),time:Date.now(),model:'system'});
-      saveChats();renderMessages();setSt('err','Error');
-    }
-    isLoading=false;document.getElementById('send-btn').disabled=false;return;
-  }
-  var pref=chat.providerPref||getSelectedProviderPreference();
-  var queue=getFallbackQueue(pref,false);
-  if(!queue.length){showToast(tx('Walang API key!','No API key!'),'error');openModal('api-modal');return;}
-  isLoading=true;document.getElementById('send-btn').disabled=true;setSt('thinking','...');addTyping();
-  var lastError='',ok=false;
-  for(var i=0;i<queue.length;i++){
-    var q=queue[i];
-    try{
-      setSt('thinking',(i===0?tx('Nag-iisip','Thinking'):tx('Sinusubukan ang ','Trying ')+(PROVIDER_LABELS[q.provider]||q.provider))+'...');
-      var qKey=apiKeys[q.provider];
-      if(!qKey||!qKey.trim())throw new Error('No API key for '+q.provider);
-      var resp=await callAI(q.provider,q.model,chat.messages,qKey.trim(),[],[]);
-      remTyping();chat.lastModel=getModelKey(q.provider,q.model);noteOk(q.provider,q.model);chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:chat.lastModel});
-      saveChats();renderMessages();setSt('ok','Ready');ok=true;break;
-    }catch(err){lastError=err.message||String(err);noteFail(q.provider,q.model,lastError);}
-  }
-  if(!ok){remTyping();setSt('err','Error');chat.messages.push({role:'assistant',content:friendlyError(lastError,'text'),time:Date.now(),model:'system'});saveChats();renderMessages();}
-  isLoading=false;document.getElementById('send-btn').disabled=false;
-}
 
 function setSt(s,t){
   document.getElementById('sdot').className='sdot'+(s==='err'?' err':s==='thinking'||s==='warn'?' warn':'');
@@ -1676,6 +1751,7 @@ function loadSettingsUI(){
   function tog(id,v){v?document.getElementById(id).classList.add('on'):document.getElementById(id).classList.remove('on');}
   tog('tog-md',settings.markdown);tog('tog-img',settings.showImgPreview);
   tog('tog-notif',!!settings.notify&&('Notification' in window)&&Notification.permission==='granted');
+  tog('tog-sound',settings.sound!==false);tog('tog-rtemp',settings.roleTemp!==false);
 }
 function saveSysprompt(){
   globalSys=document.getElementById('sys-textarea').value;
@@ -1860,7 +1936,7 @@ function setLang(l){
     renderSwatches();renderChatList();renderMessages();updateRoleInd();updateApiSt();updateModelBadge();renderRoleCards();setImageMode(forceImageMode);
     ['groq','gemini','openrouter','cohere','pollinations'].forEach(updateKeyStatus);
     var inp=document.getElementById('user-input');document.getElementById('char-count').textContent=cc(inp?inp.value.length:0);
-    if(!isLoading)setSt('ok',ST_READY());
+    syncBusyUI();
   }catch(e){}
 }
 
@@ -2054,6 +2130,7 @@ function saveEdit(idx){
   var chat=chats[activeChatId];if(!chat)return;
   var ta=document.getElementById('edit-ta-'+idx);if(!ta)return;
   var newText=ta.value.trim();if(!newText)return;
+  if(isBusy(activeChatId)){showToast(tx('Hintayin munang matapos ang sagot sa chat na ito.','Wait for the reply in this chat to finish first.'),'error');return;}
   // Truncate everything from this message onwards (branching) and resend
   chat.messages=chat.messages.slice(0,idx);
   saveChats();
@@ -2138,20 +2215,6 @@ function toggleNotif(btn){
     });
   }
 }
-function notifyAIDone(snippet){
-  if(!settings.notify)return;
-  if(!('Notification' in window)||Notification.permission!=='granted')return;
-  if(document.hasFocus())return; // sa foreground na, hindi na kailangan
-  try{
-    var n=new Notification('FreeChat AI',{
-      body:snippet?(tx('May sagot na ang AI: ','The AI replied: ')+snippet.slice(0,90)):tx('May sagot na ang AI sa chat mo!','The AI has replied in your chat!'),
-      icon:'/icons/icon-192.png',
-      tag:'freechat-ai-reply'
-    });
-    n.onclick=function(){window.focus();n.close();};
-  }catch(e){}
-}
-
 // ============ SERVICE WORKER (offline + installability) ============
 if('serviceWorker' in navigator){
   window.addEventListener('load',function(){
@@ -2160,6 +2223,351 @@ if('serviceWorker' in navigator){
 }
 
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.mbk.open').forEach(function(m){m.classList.remove('open');});}});
+// ===== v1.2.0: accuracy, role-based behavior =====
+var ACCURACY_RULES='ACCURACY RULES: Be factually accurate. Never invent facts, names, numbers, dates, quotes, links or sources. If you are not sure, say so plainly and share what you do know. Double-check calculations and code before answering. Answer exactly what was asked, clearly and without filler.';
+var ROLE_EXTRA={
+  tutor:{temp:0.5,img:'clear, simple, friendly educational illustration'},
+  tropa:{temp:0.9,img:'vibrant, fun and expressive colors'},
+  coder:{temp:0.2,img:'clean modern tech aesthetic with subtle neon accents'},
+  writer:{temp:0.9,img:'cinematic storytelling composition, atmospheric lighting'},
+  analyst:{temp:0.2,img:'clean, minimal flat design with clear shapes'},
+  chef:{temp:0.6,img:'warm natural light, appetizing realistic detail, shallow depth of field'},
+  legal:{temp:0.2,img:'neutral professional editorial tone, balanced lighting'}
+};
+ROLES.forEach(function(r){var x=ROLE_EXTRA[r.id];if(x){r.temp=x.temp;r.img=x.img;}});
+function roleOf(cid){var c=chats[cid||activeChatId];return c&&c.role?ROLES.find(function(x){return x.id===c.role.id;}):null;}
+function roleTemp(cid){
+  var base=parseFloat(settings.temperature);if(isNaN(base))base=0.7;
+  if(settings.roleTemp===false)return base;
+  var r=roleOf(cid);return (r&&typeof r.temp==='number')?r.temp:base;
+}
+function roleImgHint(cid){var r=roleOf(cid);return (r&&r.img)||'';}
+function getActiveSys(cid){
+  var chat=chats[cid||activeChatId];
+  var role=chat&&chat.role;
+  var base=(role&&role.id!=='default'&&role.prompt)?role.prompt:globalSys;
+  return base+'\n\n'+ACCURACY_RULES+'\nIMPORTANT: Always reply in the SAME language the user used in their latest message (Tagalog, English, Taglish, Cebuano, Spanish, etc.). Match their tone and style.';
+}
+
+// ===== v1.2.0: image prompts (Filipino/Taglish -> accurate English), styles, role tone =====
+var IMG_STYLES={
+  auto:{tl:'Auto',en:'Auto',s:''},
+  photo:{tl:'Totoong litrato',en:'Realistic',s:'realistic photograph, natural light, sharp focus, high detail'},
+  anime:{tl:'Anime',en:'Anime',s:'anime illustration, clean line art, vibrant colors, detailed'},
+  cartoon:{tl:'Cartoon',en:'Cartoon',s:'friendly cartoon illustration, bold outlines, bright flat colors'},
+  '3d':{tl:'3D',en:'3D',s:'3D render, soft studio lighting, smooth materials, high detail'},
+  painting:{tl:'Painting',en:'Painting',s:'oil painting, expressive brush strokes, rich colors'},
+  logo:{tl:'Logo',en:'Logo',s:'flat vector logo design, simple bold shapes, centered on a plain background'}
+};
+var IMG_DEFAULT_STYLE='realistic photograph, natural light, sharp focus, high detail';
+function composeImagePrompt(subject,styleId,cid){
+  var st=IMG_STYLES[styleId]&&styleId!=='auto'?IMG_STYLES[styleId].s:(roleImgHint(cid)||IMG_DEFAULT_STYLE);
+  return (String(subject).replace(/[\s,.]+$/,'')+', '+st).slice(0,700);
+}
+var TL_DICT={
+  bata:'child',batang:'child',sanggol:'baby',lalaki:'boy',lalaking:'boy',babae:'girl',babaeng:'girl',matanda:'elderly person',nanay:'mother',tatay:'father',pamilya:'family',kaibigan:'friends',magkaibigan:'friends',tao:'person',
+  umiiyak:'crying',naiyak:'crying',umiyak:'crying',iyak:'crying',lumuluha:'crying',umiiyak:'crying',masaya:'happy',nakangiti:'smiling',ngumingiti:'smiling',tumatawa:'laughing',malungkot:'sad',galit:'angry',takot:'scared',pagod:'tired',gutom:'hungry',
+  pusa:'cat',aso:'dog',ibon:'bird',kabayo:'horse',isda:'fish',kalabaw:'carabao',baboy:'pig',manok:'chicken',paru:'butterfly',
+  bulaklak:'flower',puno:'tree',bundok:'mountain',dagat:'sea',dalampasigan:'beach',ilog:'river',lawa:'lake',langit:'sky',ulap:'clouds',araw:'sun',buwan:'moon',bituin:'stars',gabi:'night',umaga:'morning',hapon:'late afternoon',ulan:'rain',bagyo:'storm',
+  bahay:'house',paaralan:'school',simbahan:'church',kalye:'street',palengke:'market',lungsod:'city',nayon:'village',bukid:'rice field',hardin:'garden',
+  pagkain:'food',kape:'coffee',mansanas:'apple',saging:'banana',mangga:'mango',kotse:'car',bisikleta:'bicycle',jeepney:'jeepney',bangka:'boat',
+  pula:'red',asul:'blue',berde:'green',dilaw:'yellow',puti:'white',itim:'black',rosas:'pink',kahel:'orange',lila:'purple',
+  maganda:'beautiful',gwapo:'handsome',cute:'cute',malaki:'big',maliit:'small',luma:'old',bago:'new',nakaupo:'sitting',nakatayo:'standing',tumatakbo:'running',natutulog:'sleeping',kumakain:'eating',naglalaro:'playing',nagbabasa:'reading',sumasayaw:'dancing',kumakanta:'singing',
+  kulay:'',tulog:'sleeping',may:'with',na:'',ng:'',ang:'',mga:'',sa:'in',at:'and',ay:'',si:'',ni:''
+};
+var TL_EMOTE={crying:'tears rolling down the cheeks, red teary eyes, sad face, mouth slightly open',smiling:'warm natural smile',happy:'joyful expression',sad:'sad expression, downcast eyes',angry:'angry frown, furrowed brows',scared:'wide frightened eyes',laughing:'laughing with open mouth',tired:'tired exhausted expression',hungry:'hungry expression'};
+var TL_FILLER=/^(gawan|gumawa|gawa|gawin|paki|pakigawa|pakiguhit|guhit|guhitan|iguhit|mo|ako|ka|nga|naman|po|pls|please|paki|isang|make|me|a|an|create|generate|draw|image|picture|photo|larawan|litrato|retrato|ng|of|op|ipakita|show|i-generate|igenerate|generate|bigyan|akin)$/i;
+function localImgPrompt(text){
+  var raw=String(text||'').toLowerCase().replace(/[^a-z0-9\s'-]/g,' ').replace(/\s+/g,' ').trim();
+  var out=[],emotes=[];
+  raw.split(' ').forEach(function(w){
+    if(!w||TL_FILLER.test(w))return;
+    var k=w.replace(/(ng|g)$/,'');
+    var t=TL_DICT.hasOwnProperty(w)?TL_DICT[w]:(TL_DICT.hasOwnProperty(k)?TL_DICT[k]:w);
+    if(!t)return;
+    out.push(t);
+    if(TL_EMOTE[t]&&emotes.indexOf(TL_EMOTE[t])===-1)emotes.push(TL_EMOTE[t]);
+  });
+  var s=out.join(' ').replace(/\b(\w+( \w+)*) \1\b/g,'$1').trim();
+  if(!s)s=String(text||'').trim();
+  return s+(emotes.length?', '+emotes.join(', '):'');
+}
+function withTimeout(p,ms){return new Promise(function(res,rej){var t=setTimeout(function(){rej(new Error('timeout (no response)'));},ms);p.then(function(v){clearTimeout(t);res(v);},function(e){clearTimeout(t);rej(e);});});}
+function parseImgPromptReply(out){
+  out=String(out||'').replace(/```[a-z]*/gi,'').trim();
+  var st=/STYLE:\s*([a-z0-9]+)/i.exec(out),pr=/PROMPT:\s*([\s\S]+)/i.exec(out);
+  var p=(pr?pr[1]:out).replace(/^["'\s]+|["'\s]+$/g,'').replace(/\s+/g,' ').slice(0,520);
+  var s=st?st[1].toLowerCase():'auto';if(s==='3d'||s==='photo'||s==='anime'||s==='cartoon'||s==='painting'||s==='logo'){}else s='auto';
+  if(/^(i'?m sorry|i cannot|i can'?t|as an ai|sorry)/i.test(p)||p.length<6)return null;
+  return {subject:p,style:s};
+}
+async function buildImagePrompt(cid,text){
+  var clean=String(text||'').replace(/\s+/g,' ').trim().slice(0,600);
+  var sys='You convert a user request into ONE English prompt for a text-to-image model. The request may be Filipino/Tagalog, Taglish or another language and may have typos.\n'
+    +'Rules:\n- Keep EVERY detail the user asked for: subject, age, gender, number of people or animals, emotion, action, colors, clothing, setting, and any text that must appear.\n'
+    +'- Translate emotions and actions precisely and describe them visually. Example: "naiyak", "umiiyak" or "iyak" = crying with tears rolling down the cheeks, red teary eyes, sad face. "masaya" = smiling happily. "galit" = angry frown.\n'
+    +'- Ignore request words such as "gawan mo ako ng", "gumawa ka ng", "make me", "generate". Describe only the picture.\n- Do not add people, objects or story elements that were not requested.\n'
+    +'Reply in exactly this format and nothing else:\nSTYLE: <auto, photo, anime, cartoon, 3d, painting or logo. Use auto unless the user explicitly asked for a style>\nPROMPT: <English prompt, max 60 words, with no style words>';
+  var queue=[];try{queue=getFallbackQueue('auto',false)||[];}catch(e){}
+  var tries=0;
+  for(var i=0;i<queue.length&&tries<3;i++){
+    var q=queue[i],k=apiKeys[q.provider];if(!k||!k.trim())continue;
+    tries++;
+    try{
+      var out=await withTimeout(callAI(q.provider,q.model,[{role:'user',content:clean}],k.trim(),[],[],cid,sys,0.2,500),15000);
+      var r=parseImgPromptReply(out);if(r)return r;
+    }catch(e){noteFail(q.provider,q.model,e.message||String(e));}
+  }
+  return {subject:localImgPrompt(clean),style:'auto',local:true};
+}
+function preloadImage(url,ms){
+  return new Promise(function(res){
+    var u=safeImgUrl(url);if(!u){res(false);return;}
+    var im=new Image(),done=false,t=setTimeout(function(){fin(false);},ms||60000);
+    function fin(v){if(done)return;done=true;clearTimeout(t);res(v);}
+    im.onload=function(){fin(true);};im.onerror=function(){fin(false);};
+    im.src=u;
+  });
+}
+async function runImageJob(cid,chat,o){
+  var rid=runTok[cid];
+  try{
+    toastFor(cid,tx('Gumagawa ng image...','Generating an image...'),'success');
+    var subject=o.subject,styleId=o.style||'auto';
+    if(!subject){
+      stFor(cid,'thinking',tx('Inihahanda ang prompt...','Preparing the prompt...'));
+      var r=await buildImagePrompt(cid,o.text);
+      if(stale(cid,rid))return;
+      subject=r.subject;styleId=r.style||'auto';
+    }
+    var finalP=composeImagePrompt(subject,styleId,cid);
+    stFor(cid,'thinking','Free image gen (Pollinations)...');
+    var gen=await generateImageFree(finalP);
+    if(stale(cid,rid))return;
+    stFor(cid,'thinking',tx('Niloload ang image...','Loading the image...'));
+    var okImg=await preloadImage(gen.images[0],70000);
+    if(stale(cid,rid))return;
+    var m={role:'assistant',content:o.regen?tx('Heto ang bagong image:','Here is your new image:'):tx('Heto ang image mo:','Here is your image:'),images:gen.images,time:Date.now(),model:'image|'+(gen.model||'image-gen'),imgPrompt:subject,imgStyle:styleId,imgSrc:String(o.orig||'').slice(0,500)};
+    if(okImg)m.imgState={'0':'ok'};
+    chat.lastModel=m.model;
+    chat.messages.push(m);
+    finishChat(cid,'ok',tx('Tapos na ang image mo.','Your image is ready.'));
+  }catch(err){
+    if(stale(cid,rid))return;
+    chat.messages.push({role:'assistant',content:'⚠️ '+tx('Hindi nagawa ang image: ','Image generation failed: ')+(err.message||err),time:Date.now(),model:'system'});
+    finishChat(cid,'error');
+  }
+}
+function regenImage(idx,styleId,subj){
+  var cid=activeChatId,chat=chats[cid];if(!chat||isBusy(cid))return;
+  var m=chat.messages[idx];if(!m||!m.imgPrompt)return;
+  startBusy(cid,'Free image gen (Pollinations)...');
+  runImageJob(cid,chat,{subject:subj||m.imgPrompt,style:styleId||m.imgStyle||'auto',orig:m.imgSrc,regen:true});
+}
+function imgMetaHtml(m,idx){
+  if(!m.imgPrompt)return '';
+  var cur=m.imgStyle||'auto';
+  var chips=Object.keys(IMG_STYLES).map(function(k){
+    return '<button class="im-chip'+(k===cur?' on':'')+'" onclick="regenImage('+idx+',\''+k+'\')" aria-pressed="'+(k===cur)+'">'+esc(IMG_STYLES[k][LANG])+'</button>';
+  }).join('');
+  return '<div class="imgmeta" id="imgmeta-'+idx+'"><span class="im-l">'+tx('Prompt na ginamit (English)','Prompt used (English)')+'</span><span class="im-t">'+esc(m.imgPrompt)+'</span>'
+    +'<div class="im-styles" role="group" aria-label="'+esc(tx('Estilo','Style'))+'">'+chips+'</div>'
+    +'<div class="im-act"><button class="ab" onclick="editImgPrompt('+idx+')">'+tx('I-edit ang prompt','Edit prompt')+'</button><button class="ab" onclick="regenImage('+idx+')">'+tx('Bagong variation','New variation')+'</button></div></div>';
+}
+function editImgPrompt(idx){
+  var chat=chats[activeChatId],m=chat&&chat.messages[idx];var el=document.getElementById('imgmeta-'+idx);if(!m||!el)return;
+  el.innerHTML='<span class="im-l">'+tx('I-edit ang prompt (English)','Edit the prompt (English)')+'</span><textarea class="im-edit" id="imgedit-'+idx+'"></textarea>'
+    +'<div class="im-act"><button class="ab" style="color:var(--accent-text);font-weight:600" onclick="applyImgPrompt('+idx+')">'+tx('Gumawa ulit','Generate again')+'</button><button class="ab" onclick="renderMessages()">'+tx('Kanselahin','Cancel')+'</button></div>';
+  var ta=document.getElementById('imgedit-'+idx);ta.value=m.imgPrompt;ta.focus();
+}
+function applyImgPrompt(idx){
+  var ta=document.getElementById('imgedit-'+idx);if(!ta)return;
+  var v=ta.value.replace(/\s+/g,' ').trim().slice(0,520);if(!v)return;
+  regenImage(idx,null,v);
+}
+
+// ===== v1.2.0: tabs =====
+function persistTabs(){try{var j=JSON.stringify(tabs);sessionStorage.setItem('fc_tabs',j);sessionStorage.setItem('fc_tab_active',activeChatId||'');localStorage.setItem('fc_tabs_last',j);}catch(e){}}
+function restoreTabs(){
+  var raw=null;try{raw=sessionStorage.getItem('fc_tabs')||localStorage.getItem('fc_tabs_last');}catch(e){}
+  var arr=[];try{arr=JSON.parse(raw||'[]');}catch(e){}
+  tabs=(Array.isArray(arr)?arr:[]).filter(function(id){return typeof id==='string'&&chats[id];}).slice(0,10);
+}
+function trimTabs(){
+  while(tabs.length>10){
+    var i=tabs.findIndex(function(id){return id!==activeChatId&&!busy[id];});
+    if(i<0)break;tabs.splice(i,1);
+  }
+}
+function closeTab(id,e){
+  if(e){e.stopPropagation();e.preventDefault();}
+  var i=tabs.indexOf(id);if(i<0)return;
+  tabs.splice(i,1);
+  if(id===activeChatId){
+    var next=tabs[i]||tabs[i-1];
+    if(!next){
+      var ids=Object.keys(chats).filter(function(k){return k!==id;}).sort(function(a,b){return (chats[b].created||0)-(chats[a].created||0);});
+      next=ids[0];
+    }
+    if(next)activateChat(next);else newChat();
+  }else{persistTabs();renderTabs();}
+}
+function renderTabs(){
+  var el=document.getElementById('tabbar');if(!el)return;
+  var html=tabs.map(function(id){
+    var c=chats[id];if(!c)return '';
+    var t=chatLabel(id);
+    var st=busy[id]?'<span class="tab-spin" role="img" aria-label="'+esc(tx('Sumasagot...','Replying...'))+'"></span>':(unread[id]?'<span class="tab-dot" role="img" aria-label="'+esc(tx('May bagong sagot','New reply'))+'"></span>':'');
+    var ic=(c.role&&c.role.id!=='default'&&c.role.icon)?esc(c.role.icon)+' ':'';
+    return '<div class="tab'+(id===activeChatId?' active':'')+(unread[id]?' unread':'')+'" role="tab" aria-selected="'+(id===activeChatId)+'" tabindex="0" title="'+esc(t)+'" onclick="activateChat(\''+id+'\')" onauxclick="if(event.button===1)closeTab(\''+id+'\',event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();activateChat(\''+id+'\')}">'
+      +st+'<span class="tab-t">'+ic+esc(t)+'</span><span class="tab-x" role="button" aria-label="'+esc(tx('Isara ang tab','Close tab'))+'" onclick="closeTab(\''+id+'\',event)">&#x2715;</span></div>';
+  }).join('');
+  var prev=el.querySelector('.tabs'),sl=prev?prev.scrollLeft:0;
+  el.innerHTML='<div class="tabs" role="tablist" aria-label="'+esc(tx('Mga bukas na chat','Open chats'))+'">'+html+'</div><button class="tab-new" onclick="newChat()" aria-label="'+esc(tx('Bagong chat','New chat'))+'" title="'+esc(tx('Bagong chat (Ctrl+K)','New chat (Ctrl+K)'))+'">+</button>';
+  var tb=el.querySelector('.tabs');tb.scrollLeft=sl;
+  var a=tb.querySelector('.tab.active');
+  if(a){var l=a.offsetLeft,r=l+a.offsetWidth;if(l<tb.scrollLeft)tb.scrollLeft=l-8;else if(r>tb.scrollLeft+tb.clientWidth)tb.scrollLeft=r-tb.clientWidth+8;}
+}
+function activateChat(id){
+  if(!chats[id])return;
+  var inp=document.getElementById('user-input');
+  if(activeChatId!==id){
+    if(activeChatId){drafts[activeChatId]=inp?inp.value:'';pendingByChat[activeChatId]=pendingFiles;}
+    pendingFiles=pendingByChat[id]||[];
+    if(inp){inp.value=drafts[id]||'';autoResize(inp);document.getElementById('char-count').textContent=cc(inp.value.length);}
+    try{renderPreviews();}catch(e){}
+  }
+  activeChatId=id;
+  if(tabs.indexOf(id)===-1){tabs.push(id);trimTabs();}
+  unread[id]=0;if(!busy[id])delete chatSt[id];
+  var chat=chats[id];
+  var pref=chat.providerPref||getProviderPrefFromValue(chat.model);
+  var sel=document.getElementById('model-selector');
+  sel.value=(pref==='auto')?'auto|auto':pref+'|auto';
+  chat.providerPref=pref;chat.model=sel.value;
+  if(chat.role)selectedRoleId=chat.role.id||'default';
+  persistTabs();
+  renderMessages();updateRoleInd();updateModelBadge();renderRoleCards();
+  syncBusyUI();
+}
+function deleteChat(id,e){
+  if(e)e.stopPropagation();
+  delete chats[id];delete busy[id];delete unread[id];delete chatSt[id];delete drafts[id];delete pendingByChat[id];
+  tabs=tabs.filter(function(t){return t!==id;});
+  saveChats();
+  if(id===activeChatId){
+    var ids=Object.keys(chats);
+    var next=tabs[tabs.length-1]||ids[ids.length-1];
+    if(next)activateChat(next);else newChat();
+  }else{persistTabs();syncBusyUI();}
+}
+function clearAllChats(){
+  if(!confirm(tx('Burahin ang LAHAT ng usapan? Hindi na ito mababawi (mag-export muna ng backup kung kailangan).','Delete ALL conversations? This cannot be undone (export a backup first if you need one).')))return;
+  chats={};busy={};unread={};chatSt={};tabs=[];drafts={};pendingByChat={};activeChatId=null;pendingFiles=[];saveChats();newChat();
+}
+
+// ===== v1.2.0: alert system (cards, sound, title badge, notifications) =====
+var _ac=null;
+function audioCtx(){try{if(!_ac){var C=window.AudioContext||window.webkitAudioContext;if(C)_ac=new C();}if(_ac&&_ac.state==='suspended')_ac.resume();}catch(e){}return _ac;}
+function chime(kind){
+  if(settings.sound===false)return;
+  var ac=audioCtx();if(!ac||ac.state!=='running')return;
+  var t=ac.currentTime,notes=kind==='error'?[330,247]:[659,880];
+  notes.forEach(function(f,i){
+    var o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+    var s=t+i*0.14;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(0.16,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+0.3);o.start(s);o.stop(s+0.32);
+  });
+}
+function pushAlertCard(cid,title,body,ok){
+  var host=document.getElementById('alerts');if(!host)return;
+  var el=document.createElement('div');el.className='alert-card '+(ok?'ok':'err');el.setAttribute('role','button');el.tabIndex=0;
+  el.setAttribute('data-cid',cid);
+  el.innerHTML='<span class="al-ic" aria-hidden="true">'+(ok?'&#10003;':'!')+'</span><span class="al-tx"><b>'+esc(title)+'</b><span>'+esc(body)+'</span></span><span class="al-go">'+esc(tx('Buksan','Open'))+'</span><span class="al-x" role="button" aria-label="'+esc(tx('Isara','Close'))+'">&#x2715;</span>';
+  function kill(){if(el.classList.contains('out'))return;el.classList.add('out');setTimeout(function(){if(el.parentNode)el.remove();},260);}
+  el.addEventListener('click',function(ev){if(ev.target.classList&&ev.target.classList.contains('al-x')){kill();return;}if(chats[cid])activateChat(cid);kill();});
+  el.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();if(chats[cid])activateChat(cid);kill();}else if(ev.key==='Escape')kill();});
+  host.appendChild(el);
+  while(host.children.length>3)host.removeChild(host.firstChild);
+  setTimeout(kill,10000);
+}
+function raiseAlert(cid,kind,snippet){
+  var ok=kind!=='error',title=chatLabel(cid);
+  var body=ok?(snippet||tx('May sagot na ang AI.','The AI has replied.')):tx('May error sa sagot. Buksan ang chat.','Something went wrong. Open the chat.');
+  pushAlertCard(cid,title,body,ok);
+  chime(ok?'ok':'error');
+  try{if(navigator.vibrate&&document.visibilityState!=='visible')navigator.vibrate([120,60,120]);}catch(e){}
+  if(document.visibilityState!=='visible'||(typeof document.hasFocus==='function'&&!document.hasFocus()))osNotify(cid,title,body);
+}
+function osNotify(cid,title,body){
+  if(!settings.notify||!('Notification' in window)||Notification.permission!=='granted')return;
+  var opts={body:body,icon:'/icons/icon-192.png',badge:'/favicon.png',tag:'fc-'+cid,renotify:true,data:{cid:cid}};
+  function legacy(){try{var n=new Notification('FreeChat AI · '+title,opts);n.onclick=function(){window.focus();if(chats[cid])activateChat(cid);n.close();};}catch(e){}}
+  try{
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+      navigator.serviceWorker.getRegistration().then(function(reg){if(reg&&reg.showNotification)reg.showNotification('FreeChat AI · '+title,opts);else legacy();}).catch(legacy);
+    }else legacy();
+  }catch(e){legacy();}
+}
+function totalUnread(){return Object.keys(unread).reduce(function(a,k){return a+((chats[k]&&unread[k])||0);},0);}
+function updateTitleBadge(){
+  var n=totalUnread();
+  document.title=(n?'('+n+') ':((document.visibilityState!=='visible'&&anyBusy())?'… ':''))+_baseTitle;
+  try{if(navigator.setAppBadge){if(n)navigator.setAppBadge(n);else navigator.clearAppBadge();}}catch(e){}
+}
+function markSeen(){if(unread[activeChatId]&&chatSeen(activeChatId)){unread[activeChatId]=0;renderTabs();renderChatList();}updateTitleBadge();}
+function testAlert(){
+  audioCtx();
+  var host=document.getElementById('alerts');
+  pushAlertCard(activeChatId,tx('Halimbawang alert','Sample alert'),tx('Ganito lalabas kapag tapos nang sumagot ang AI.','This is how you will be told when the AI finishes.'),true);
+  chime('ok');
+  if(settings.notify)osNotify(activeChatId,tx('Halimbawang alert','Sample alert'),tx('Ganito lalabas kapag tapos nang sumagot ang AI.','This is how you will be told when the AI finishes.'));
+}
+
+// ===== v1.2.0: System menu =====
+function sysOpen(what){
+  closeModal('system-modal');
+  if(what==='role')openRoleModal();
+  else if(what==='export')exportChats();
+  else if(what==='import')document.getElementById('import-input').click();
+  else if(what==='clear')clearAllChats();
+  else openModal(what);
+}
+
+// ===== v1.2.0: keep several browser windows in sync =====
+function syncFromStorage(raw){
+  var inc;try{inc=sanitizeChats(JSON.parse(raw));}catch(x){return;}
+  var touched=false;
+  Object.keys(inc).forEach(function(id){
+    if(busy[id])return;
+    var o=chats[id],n=inc[id];
+    if(!o||o.messages.length!==n.messages.length||o.title!==n.title||o.pinned!==n.pinned||(o.role&&n.role&&o.role.id!==n.role.id)){chats[id]=n;touched=true;}
+  });
+  Object.keys(chats).forEach(function(id){if(!inc[id]&&!busy[id]){delete chats[id];touched=true;}});
+  if(!touched)return;
+  tabs=tabs.filter(function(id){return chats[id];});
+  if(!chats[activeChatId]){var ids=Object.keys(chats);if(ids.length)activateChat(ids[ids.length-1]);else newChat();return;}
+  renderMessages();syncBusyUI();
+}
+window.addEventListener('storage',function(e){if(e.key==='fc_chats'&&e.newValue)syncFromStorage(e.newValue);});
+document.addEventListener('visibilitychange',markSeen);
+window.addEventListener('focus',markSeen);
+window.addEventListener('pointerdown',function(){audioCtx();},{once:true});
+if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',function(e){var d=e.data||{};if(d.type==='open-chat'&&d.cid&&chats[d.cid])activateChat(d.cid);});}
+
+Object.assign(STRINGS,{
+  system:['Sistema','System'],system_h:['Sistema','System'],system_sub:['Mga setting, asal ng AI, at data mo sa iisang lugar.','Preferences, AI behavior and your data, all in one place.'],
+  sg_prefs:['Mga kagustuhan','Preferences'],sg_ai:['AI','AI'],sg_data:['Data mo','Your data'],sg_danger:['Mapanganib na bahagi','Danger zone'],
+  sd_settings:['Sagot, temperature, alerts at tunog','Replies, temperature, alerts and sound'],sd_roles:['Palitan ang asal ng AI sa chat na ito','Change how the AI behaves in this chat'],
+  sd_sysprompt:['Default na instructions ng AI','Default instructions for the AI'],sd_apikeys:['Ilagay ang libreng key mo (Groq, Gemini, atbp.)','Add your free keys (Groq, Gemini, and more)'],
+  sd_export:['I-download ang lahat ng chat bilang file (walang API key)','Download all chats as a file (no API keys)'],sd_import:['Ibalik ang mga chat mula sa backup file','Restore chats from a backup file'],
+  sd_clear:['Permanenteng buburahin ang lahat ng usapan','Permanently delete every conversation'],
+  rtemp:['Auto temperature ayon sa role','Auto temperature by role'],rtemp_s:['Mas tiyak ang sagot ng maingat na roles (Tutor, Code, Analyst, Legal); mas malikhain ang iba.','Careful roles (Tutor, Code, Analyst, Legal) answer more precisely; creative roles are more playful.'],
+  sound:['Tunog na alert','Sound alert'],sound_s:['Maikling tunog kapag tapos na ang sagot sa ibang tab o habang wala ka.','A short chime when a reply finishes in another tab or while you are away.'],
+  alert_test:['Subukan ang alert','Test the alert'],alert_test_s:['Tingnan at pakinggan kung paano lalabas ang tapos nang sagot.','See and hear what a finished reply looks like.'],alert_test_b:['Subukan','Test']
+});
+
+function imgBusyHtml(){return '&#9888;&#65039; '+tx('Busy o mabagal ang free image server. Hindi ito text AI.','The free image server is busy or slow. This is not the text AI.')+' <button class="ab" onclick="imgRetry(this)">&#128260; '+tx('Subukan ulit','Retry')+'</button> <button class="ab" onclick="forceShowImage(this)">&#128444;&#65039; '+tx('Ipakita / Buksan','Show / Open')+'</button>';}
+
 // ============ INIT EXTRAS ============
 document.getElementById('ver-badge').textContent='FreeChat AI v'+APP_VERSION;
 applyStatic();
