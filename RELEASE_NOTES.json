@@ -2,6 +2,20 @@
  "app": "freechat-ai",
  "entries": [
   {
+   "version": "1.1.0",
+   "date": "2026-12-29",
+   "title": "Your color, a new logo and faster replies",
+   "type": "new",
+   "published": false,
+   "bullets": [
+    "Pick your own color: 6 ready-made colors or any color you like, in Light and Dark mode.",
+    "A bold new logo and app icon.",
+    "Faster replies: the fastest AI goes first and the app remembers which one worked.",
+    "Models that are busy or limited are skipped for a while instead of slowing you down.",
+    "Long chats stay quick because only the latest messages are sent."
+   ]
+  },
+  {
    "version": "1.0.0",
    "date": "2026-12-29",
    "title": "A fresh, faster FreeChat AI",

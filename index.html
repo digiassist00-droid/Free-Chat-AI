@@ -8,6 +8,7 @@
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#f6f4ef" id="meta-theme-color">
 <script>try{var __t=localStorage.getItem("fc_theme");__t=(__t==="dark")?"dark":"light";document.documentElement.setAttribute("data-boot",__t);if(__t==="dark")document.getElementById("meta-theme-color").setAttribute("content","#0b0b12");var __l=localStorage.getItem("fc_lang");document.documentElement.lang=(__l==="tl")?"fil":"en";}catch(e){}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="icon" href="/icons/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -26,7 +27,7 @@
   --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-h:'Sora','Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --bg:#f6f4ef;--sidebar:#efebe2;--panel:#ffffff;--panel-2:#faf8f3;--border:rgba(22,21,28,.12);--line:rgba(22,21,28,.08);
   --text:#16151c;--muted:#5d5b68;--muted-2:#767484;
-  --accent:#e8412c;--accent2:#ff8a3d;--accent-ink:#fff;--accent-soft:rgba(232,65,44,.10);--accent-text:#b82a18;
+  --accent-ink:#fff;--accent-rgb:217,56,31;--accent:#d9381f;--accent2:#ee5a2a;--accent-ink:#fff;--accent-soft:rgba(var(--accent-rgb),.10);--accent-text:#b82a18;
   --danger:#d6303a;--success:#1b8a57;--warn:#a87400;
   --code-bg:#1b1a24;--code-fg:#ecebf3;--ic-bg:rgba(22,21,28,.07);--ic-fg:#a22a1a;
   --shadow:0 10px 30px rgba(40,30,20,.10);--shadow-sm:0 1px 2px rgba(40,30,20,.06),0 4px 14px rgba(40,30,20,.06);
@@ -37,7 +38,7 @@ body[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0b0b12;--sidebar:#101018;--panel:#161621;--panel-2:#1a1a28;--border:rgba(255,255,255,.11);--line:rgba(255,255,255,.07);
   --text:#f1f0f7;--muted:#a3a1b3;--muted-2:#8c8a9c;
-  --accent:#ff5a3c;--accent2:#ffa24a;--accent-soft:rgba(255,90,60,.14);--accent-text:#ff9a85;
+  --accent-ink:#fff;--accent-rgb:224,61,36;--accent:#e03d24;--accent2:#f2652f;--accent-soft:rgba(var(--accent-rgb),.14);--accent-text:#ff9a85;
   --danger:#ff6b73;--success:#41d391;--warn:#f2b63d;
   --code-bg:#0a0a10;--code-fg:#e8e8f0;--ic-bg:rgba(255,255,255,.08);--ic-fg:#ffb59f;
   --shadow:0 12px 34px rgba(0,0,0,.5);--shadow-sm:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
@@ -56,9 +57,9 @@ button{-webkit-tap-highlight-color:transparent}
 #sidebar{position:relative;width:var(--sb-w);min-width:var(--sb-w);background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100vh;height:100dvh;z-index:50;transition:transform .32s var(--ease);padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left)}
 .sb-head{padding:16px 14px 12px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--font-h);font-size:17px;font-weight:700;letter-spacing:-.01em}
-.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;box-shadow:0 4px 14px rgba(232,65,44,.35)}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--accent-ink);box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
 .logo small{display:block;font-family:var(--font);font-size:10.5px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:1px}
-.new-btn{margin-top:12px;width:100%;padding:10px 14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s var(--spring),box-shadow .2s var(--ease),filter .2s;box-shadow:0 6px 18px rgba(232,65,44,.28)}
+.new-btn{margin-top:12px;width:100%;padding:10px 14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);border:none;border-radius:12px;font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s var(--spring),box-shadow .2s var(--ease),filter .2s;box-shadow:0 6px 18px rgba(var(--accent-rgb),.28)}
 .new-btn:hover{transform:translateY(-1px);filter:brightness(1.05)}.new-btn:active{transform:scale(.97)}
 .sb-sec{padding:6px 16px 4px;font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.9px;font-weight:700}
 .sb-search{padding:4px 12px 8px}
@@ -84,7 +85,7 @@ button{-webkit-tap-highlight-color:transparent}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px;margin:2px 2px 4px}
 .seg button{border:none;background:none;padding:6px 6px;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap}
 .seg button:hover{color:var(--text)}
-.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 2px 8px rgba(232,65,44,.3)}
+.seg button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);box-shadow:0 2px 8px rgba(var(--accent-rgb),.3)}
 .sb-label{font-size:10.5px;color:var(--muted-2);font-weight:700;letter-spacing:.7px;text-transform:uppercase;padding:6px 4px 0}
 .ver{font-size:10.5px;color:var(--muted-2);text-align:center;padding:6px 0 0}
 
@@ -116,7 +117,7 @@ body[data-theme="dark"] .pb-openrouter{color:#8fa9dd}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .av{width:32px;height:32px;min-width:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
 .av.user{background:var(--panel);border:1px solid var(--border);color:var(--accent-text)}
-.av.ai{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 3px 10px rgba(232,65,44,.28)}
+.av.ai{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);box-shadow:0 3px 10px rgba(var(--accent-rgb),.28)}
 .mb{flex:1;min-width:0}
 .mm{display:flex;align-items:center;gap:7px;margin-bottom:5px;flex-wrap:wrap}
 .mn{font-weight:700;font-size:13px}.mt{font-size:11px;color:var(--muted)}
@@ -155,7 +156,7 @@ body[data-theme="dark"] .pb-openrouter{color:#8fa9dd}
 
 /* empty state */
 #empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;gap:12px;text-align:center;padding:24px 18px}
-.ei{width:68px;height:68px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 14px 34px rgba(232,65,44,.32);animation:float 4s ease-in-out infinite}
+.ei{width:68px;height:68px;border-radius:22px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 14px 34px rgba(var(--accent-rgb),.32);animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-5px)}}
 .et{font-family:var(--font-h);font-size:24px;font-weight:700;letter-spacing:-.02em}
 .es{font-size:13.5px;color:var(--muted);max-width:340px;line-height:1.6}
@@ -174,11 +175,11 @@ body[data-theme="dark"] .pb-openrouter{color:#8fa9dd}
 
 /* ---------- composer ---------- */
 #input-area{padding:10px 14px;padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));border-top:1px solid var(--border);background:var(--panel)}
-#install-banner{display:none;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:13px;position:relative}
+#install-banner{display:none;align-items:center;gap:10px;padding:10px 14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);font-size:13px;position:relative}
 #install-banner.show{display:flex;animation:rise .4s var(--ease)}
 #install-banner button{border:none;border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer;min-height:32px}
 #install-banner .ib-go{background:#fff;color:#b82a18}
-#install-banner .ib-x{background:rgba(255,255,255,.2);color:#fff;margin-left:auto}
+#install-banner .ib-x{background:rgba(255,255,255,.2);color:var(--accent-ink);margin-left:auto}
 #install-banner .ib-txt{flex:1;line-height:1.35}
 .iw{max-width:780px;margin:0 auto}
 .img-prev-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
@@ -193,11 +194,11 @@ body[data-theme="dark"] .pb-openrouter{color:#8fa9dd}
 .att-btn:hover,.mic-btn:hover,.img-mode-btn:hover{color:var(--text);background:var(--panel)}
 .att-btn:active,.mic-btn:active,.img-mode-btn:active{transform:scale(.88)}
 .mic-btn.rec{color:var(--danger);animation:pulse 1s infinite}
-.img-mode-btn.on{color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 14px rgba(232,65,44,.35)}
+.img-mode-btn.on{color:var(--accent-ink);background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 4px 14px rgba(var(--accent-rgb),.35)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 #user-input{flex:1;background:none;border:none;font-size:15px;resize:none;outline:none;max-height:140px;line-height:1.5;padding:7px 2px;min-width:0}
 #user-input::placeholder{color:var(--muted-2)}
-#send-btn{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s var(--spring),box-shadow .2s,opacity .2s;flex-shrink:0;box-shadow:0 4px 14px rgba(232,65,44,.32)}
+#send-btn{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:var(--accent-ink);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s var(--spring),box-shadow .2s,opacity .2s;flex-shrink:0;box-shadow:0 4px 14px rgba(var(--accent-rgb),.32)}
 #send-btn:hover{transform:translateY(-1px)}#send-btn:active{transform:scale(.9)}
 #send-btn:disabled{background:var(--border);box-shadow:none;cursor:not-allowed;opacity:.7}
 .im{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;font-size:11px;color:var(--muted-2)}
@@ -220,7 +221,7 @@ body[data-theme="dark"] .pb-openrouter{color:#8fa9dd}
 .ks{font-size:11.5px;margin-top:6px}
 .ks.ok{color:var(--success)}.ks.no{color:var(--warn)}
 .ma2{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-.bp{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none;padding:10px 18px;border-radius:12px;font-size:13px;cursor:pointer;font-weight:600;transition:transform .2s var(--spring),box-shadow .2s;box-shadow:0 4px 14px rgba(232,65,44,.28);min-height:40px}
+.bp{background:linear-gradient(135deg,var(--accent),var(--accent2));color:var(--accent-ink);border:none;padding:10px 18px;border-radius:12px;font-size:13px;cursor:pointer;font-weight:600;transition:transform .2s var(--spring),box-shadow .2s;box-shadow:0 4px 14px rgba(var(--accent-rgb),.28);min-height:40px}
 .bp:hover{transform:translateY(-1px)}.bp:active{transform:scale(.96)}
 .bg2{background:none;color:var(--muted);border:1px solid var(--border);padding:10px 18px;border-radius:12px;font-size:13px;cursor:pointer;font-weight:500;transition:all .2s;min-height:40px}
 .bg2:hover{color:var(--text);border-color:var(--text)}
@@ -288,6 +289,23 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 .seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .seg button .ic{width:14px;height:14px;flex:none}
 
+/* --- brand logo + accent picker --- */
+.mk{width:100%;height:100%;display:block}
+.logo-icon{width:40px;height:40px;background:none!important;box-shadow:none!important;border-radius:0;font-size:0;filter:drop-shadow(0 4px 10px rgba(var(--accent-rgb),.45));flex:none}
+.ei{width:88px;height:88px;background:none!important;box-shadow:none!important;border-radius:0;font-size:0;filter:drop-shadow(0 10px 26px rgba(var(--accent-rgb),.45));animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.av.ai{background:none!important;box-shadow:none!important;border:none!important;padding:0;filter:drop-shadow(0 2px 6px rgba(var(--accent-rgb),.35))}
+#install-banner .mk{width:26px;height:26px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.swatches{display:flex;flex-wrap:wrap;gap:9px;padding:6px 4px 8px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--panel);background:var(--c);cursor:pointer;padding:0;position:relative;flex:none;box-shadow:0 0 0 1px var(--border);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.sw:hover{transform:scale(1.12)}
+.sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--c)}
+.sw-custom{background:conic-gradient(#ff3b3b,#ffb02e,#35d07f,#2e9bff,#a259ff,#ff3b3b);overflow:hidden}
+.sw-custom input{position:absolute;inset:-6px;width:40px;height:40px;opacity:0;cursor:pointer}
+.sw-custom[aria-pressed=true]{--c:var(--accent)}
+.empty-list{padding:14px;text-align:center;color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion:reduce){.ei{animation:none}}
+
 .ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .att-btn .ic,.mic-btn .ic,.img-mode-btn .ic{width:19px;height:19px}
 #send-btn .ic{width:18px;height:18px}
@@ -296,6 +314,15 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 <body data-theme="light">
 <script>try{document.body.setAttribute("data-theme",document.documentElement.getAttribute("data-boot")==="dark"?"dark":"light");}catch(e){}</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-logo" viewBox="0 0 64 64">
+<linearGradient id="lgA" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color:var(--accent2)"/><stop offset=".55" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--accent) 62%,#000)"/></linearGradient>
+<linearGradient id="lgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<path d="M32 2 L58 16.5 V45 L39 55.5 L29.5 63 L27.5 56.5 L6 45 V16.5 Z" fill="url(#lgA)" stroke="none"/>
+<path d="M32 2 L58 16.5 V24 L32 9.5 L6 24 V16.5 Z" fill="url(#lgS)" stroke="none"/>
+<path d="M32 2 L58 16.5 V45 L39 55.5 L29.5 63 L27.5 56.5 L6 45 V16.5 Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M38 13 L16.5 37 H28.5 L24.5 53 L48 26 H34.5 Z" fill="#fff" stroke="none"/>
+<path d="M44 20 L50 17 M47 25 L53.5 22.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+</symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -317,7 +344,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 <div id="overlay" onclick="closeSidebar()"></div>
 <aside id="sidebar" aria-label="Sidebar">
   <div class="sb-head">
-    <div class="logo"><div class="logo-icon">&#10022;</div><div>FreeChat AI<small data-i="brand_sub">Free AI chat</small></div></div>
+    <div class="logo"><div class="logo-icon"><svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg></div><div>FreeChat AI<small data-i="brand_sub">Free AI chat</small></div></div>
     <button class="new-btn" onclick="newChat()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"/></svg><span data-i="new_chat">New chat</span></button>
   </div>
   <div class="sb-sec" data-i="conversations">Conversations</div>
@@ -328,6 +355,8 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
     <div class="seg" role="group" aria-label="Language"><button id="lang-en" onclick="setLang('en')">English</button><button id="lang-tl" onclick="setLang('tl')">Filipino</button></div>
     <div class="sb-label" data-i="theme_label">Theme</div>
     <div class="seg" role="group" aria-label="Theme"><button id="th-light" onclick="setTheme('light')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>&nbsp;<span data-i="light">Light</span></button><button id="th-dark" onclick="setTheme('dark')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>&nbsp;<span data-i="dark">Dark</span></button></div>
+    <div class="sb-label" data-i="color_label">Color</div>
+    <div class="swatches" id="swatches" role="group" aria-label="Accent color"></div>
     <button class="fb" onclick="openRoleModal()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg><span data-i="roles">AI Roles</span></button>
     <button class="fb" onclick="openModal('sys-modal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg><span data-i="sysprompt">System prompt</span></button>
     <button class="fb" onclick="openModal('settings-modal')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i="settings">Settings</span></button>
@@ -341,7 +370,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 </aside>
 <div id="main">
   <div id="install-banner">
-    <span style="font-size:20px">&#10022;</span>
+    <svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>
     <div class="ib-txt" data-i="install_txt">Install FreeChat AI as an app for full screen and faster access.</div>
     <button class="ib-go" onclick="doInstall()" data-i="install_btn">Install</button>
     <button class="ib-x" onclick="dismissInstallBanner()" data-i-title="close" aria-label="Close">&#10005;</button>
@@ -349,7 +378,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
   <header id="topbar">
     <button id="menu-toggle" onclick="toggleSidebar()" data-i-title="menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <select id="model-selector" onchange="onModelChange()" data-i-title="sel_title" aria-label="Provider">
-      <option value="auto|auto" data-i="opt_auto">Auto fallback (Gemini → OpenRouter → Groq → Cohere)</option>
+      <option value="auto|auto" data-i="opt_auto">Auto — fastest first (Groq → Gemini → Cohere → OpenRouter)</option>
       <option value="gemini|auto">Gemini</option>
       <option value="openrouter|auto">OpenRouter</option>
       <option value="groq|auto">Groq</option>
@@ -467,7 +496,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-var APP_VERSION='1.0.0';
+var APP_VERSION='1.1.0';
 var LANG=(function(){try{return localStorage.getItem('fc_lang')==='tl'?'tl':'en';}catch(e){return 'en';}})();
 function tx(tl,en){return LANG==='en'?en:tl;}
 function cc(n){return n+' '+tx('karakter','characters');}
@@ -521,7 +550,7 @@ function cleanSettings(x){
 }
 function fetchT(url,opts,ms){
   var ctrl=('AbortController' in window)?new AbortController():null;
-  var t=ctrl?setTimeout(function(){ctrl.abort();},ms||60000):null;
+  var t=ctrl?setTimeout(function(){ctrl.abort();},ms||35000):null;
   opts=opts||{};if(ctrl)opts.signal=ctrl.signal;
   return fetch(url,opts).then(function(r){if(t)clearTimeout(t);return r;},function(e){if(t)clearTimeout(t);if(e&&e.name==='AbortError')throw new Error('timeout (no response)');throw e;});
 }
@@ -549,18 +578,18 @@ var ROLES=[
 // deprecation pages, Dec 2026); Gemini, Groq and OpenRouter lists are refreshed live when a key is saved,
 // and any model that returns "not found" is skipped automatically for 14 days.
 var FREE_MODELS = [
+  {provider:'groq', model:'openai/gpt-oss-20b',  label:'GPT OSS 20B (Groq)'},
+  {provider:'groq', model:'openai/gpt-oss-120b', label:'GPT OSS 120B (Groq)'},
   {provider:'gemini', model:'gemini-3.5-flash-lite',  label:'Gemini 3.5 Flash-Lite'},
   {provider:'gemini', model:'gemini-3.5-flash',       label:'Gemini 3.5 Flash'},
   {provider:'gemini', model:'gemini-2.5-flash-lite',  label:'Gemini 2.5 Flash-Lite'},
   {provider:'gemini', model:'gemini-2.5-flash',       label:'Gemini 2.5 Flash'},
-  {provider:'openrouter', model:'openai/gpt-oss-20b:free',             label:'GPT OSS 20B (OR)'},
-  {provider:'openrouter', model:'openai/gpt-oss-120b:free',            label:'GPT OSS 120B (OR)'},
-  {provider:'openrouter', model:'nvidia/nemotron-nano-9b-v2:free',     label:'Nemotron Nano 9B (OR)'},
-  {provider:'openrouter', model:'nvidia/nemotron-nano-12b-v2-vl:free', label:'Nemotron Nano 12B VL (OR)'},
-  {provider:'groq', model:'openai/gpt-oss-20b',  label:'GPT OSS 20B (Groq)'},
-  {provider:'groq', model:'openai/gpt-oss-120b', label:'GPT OSS 120B (Groq)'},
+  {provider:'cohere', model:'command-r7b-12-2024', label:'Command R7B (Cohere)'},
   {provider:'cohere', model:'command-a-03-2025',   label:'Command A (Cohere)'},
-  {provider:'cohere', model:'command-r7b-12-2024', label:'Command R7B (Cohere)'}
+  {provider:'openrouter', model:'openai/gpt-oss-120b:free',             label:'GPT OSS 120B (OR)'},
+  {provider:'openrouter', model:'nvidia/nemotron-3-super-120b-a12b:free', label:'Nemotron 3 Super (OR)'},
+  {provider:'openrouter', model:'openai/gpt-oss-20b:free',              label:'GPT OSS 20B (OR)'},
+  {provider:'openrouter', model:'openrouter/free',                      label:'OpenRouter Free Router'}
 ];
 // Retired / shut-down models - skipped so fallback does not waste attempts
 var DEAD_MODELS = [
@@ -579,6 +608,18 @@ function isDeadModel(model) {
   var t=jget('fc_dead',{})[model];
   return typeof t==='number'&&Date.now()-t<14*864e5;
 }
+var COOL=jget('fc_cool',{});
+function _ck(p,m){return m?p+'|'+m:p;}
+function coolDown(p,m,sec){COOL[_ck(p,m)]=Date.now()+sec*1000;var now=Date.now();Object.keys(COOL).forEach(function(k){if(COOL[k]<now)delete COOL[k];});try{localStorage.setItem('fc_cool',JSON.stringify(COOL));}catch(e){}}
+function isCooling(p,m){var n=Date.now(),a=COOL[_ck(p,m)],b=COOL[p];return (a&&a>n)||(b&&b>n)||false;}
+function noteFail(p,m,err){
+  var e=String(err&&err.message||err||'');
+  if(looksGone(e)){markDead(m);return;}
+  if(/\b(401|403)\b|invalid.?api|api key not valid|unauthor|permission.?denied/i.test(e)&&!/quota|rate/i.test(e)){coolDown(p,null,600);return;}
+  if(/\b429\b|quota|rate.?limit|resource_exhausted|exceeded/i.test(e)){coolDown(p,m,/per day|daily|\bRPD\b|\bTPD\b/i.test(e)?1800:75);return;}
+  if(/timeout|\b50[023]\b|overload|unavailable|provider returned error|empty response/i.test(e)){coolDown(p,m,120);}
+}
+function noteOk(p,m){try{localStorage.setItem('fc_lastok',p+'|'+m);}catch(e){}delete COOL[_ck(p,m)];}
 function looksGone(msg){return /\b404\b|not.?found|decommission|no longer (available|supported)|has been (retired|shut)|deprecat|does not exist|unknown model|model_not_found|no endpoints/i.test(String(msg||''))&&!/api.?key|unauthor/i.test(String(msg||''));}
 
 function normErr(msg){ return String(msg||'').toLowerCase(); }
@@ -612,7 +653,7 @@ function isFatalError(msg) {
 
 function getModelKey(provider, model) { return provider + '|' + model; }
 
-var PROVIDER_ORDER=['gemini','openrouter','groq','cohere'];
+var PROVIDER_ORDER=['groq','gemini','cohere','openrouter'];
 var PROVIDER_LABELS={auto:'Auto',gemini:'Gemini',openrouter:'OpenRouter',groq:'Groq',cohere:'Cohere'};
 
 function getProviderPrefFromValue(val){
@@ -628,15 +669,25 @@ function getProviderOrder(pref){
 }
 function getFallbackQueue(pref,visionOnly){
   apiKeys=readKeys();
-  var out=[],seen={};
-  getProviderOrder(pref).forEach(function(p){
-    FREE_MODELS.forEach(function(m){
-      var k=getModelKey(m.provider,m.model);
-      if(m.provider!==p||seen[k]||!providerHasKey(m.provider)||isDeadModel(m.model))return;
-      if(visionOnly&&!modelSupportsVision(m.provider,m.model))return;
-      seen[k]=1;out.push(m);
+  function build(useCool){
+    var out=[],seen={};
+    getProviderOrder(pref).forEach(function(p){
+      FREE_MODELS.forEach(function(m){
+        var k=getModelKey(m.provider,m.model);
+        if(m.provider!==p||seen[k]||!providerHasKey(m.provider)||isDeadModel(m.model))return;
+        if(visionOnly&&!modelSupportsVision(m.provider,m.model))return;
+        if(useCool&&isCooling(m.provider,m.model))return;
+        seen[k]=1;out.push(m);
+      });
     });
-  });
+    return out;
+  }
+  var out=build(true);
+  if(!out.length)out=build(false); // everything is cooling down: still let the user try
+  if((!pref||pref==='auto')&&out.length>1){ // the model that answered last time goes first (fast and known-good)
+    var lo='';try{lo=localStorage.getItem('fc_lastok')||'';}catch(e){}
+    for(var i=1;i<out.length;i++){if(getModelKey(out[i].provider,out[i].model)===lo){var x=out.splice(i,1)[0];out.unshift(x);break;}}
+  }
   return out;
 }
 function getFirstAvailableModel(pref,visionOnly){return getFallbackQueue(pref||'auto',!!visionOnly)[0]||null;}
@@ -847,7 +898,7 @@ function renderMessages(){
     var role=chat&&chat.role?chat.role:ROLES[0];
     var rb=role.id!=='default'?'<div class="role-badge-big">'+esc(role.icon||'')+' '+esc(role.name)+' Mode</div>':'';
     var suggs=LANG==='en'?['Explain quantum computing simply','Write a Python hello world','What happened at EDSA People Power?','5 healthy breakfast ideas','Explain recursion with an example','What is a good recipe for dinner?']:['Ipaliwanag nang simple ang quantum computing','Gumawa ng Python hello world','Anong nangyari sa EDSA People Power?','5 healthy breakfast ideas naman','Ipaliwanag ang recursion na may halimbawa','Anong magandang ulam na lutuin ngayon?'];
-    area.innerHTML='<div id="empty"><div class="ei">&#10022;</div><div class="et">FreeChat AI</div>'+rb
+    area.innerHTML='<div id="empty"><div class="ei">'+logoSvg()+'</div><div class="et">FreeChat AI</div>'+rb
       +'<div class="es">'+(Object.keys(readKeys()).some(function(k){return k!=='pollinations'&&(apiKeys[k]||'').trim();})?tx('Libre, private, at handa. Mag-type ng mensahe o pumili sa ibaba.','Free, private and ready. Type a message or pick one below.'):tx('Libre at private. Magdagdag muna ng libreng API key sa Mga setting → API key para magsimula.','Free and private. Add a free API key in Settings → API keys to get started.'))+'</div>'
       +'<div class="suggs">'+suggs.map(function(s){
         return '<div class="sg" role="button" tabindex="0" onclick="useSugg(this.textContent)" onkeydown="if(event.key===\'Enter\')useSugg(this.textContent)">'+esc(s)+'</div>';
@@ -891,7 +942,7 @@ function renderMsg(m,idx){
   }else{
     acts='<div class="ma"><button class="ab" onclick="copyMsg(this)">'+tx('Kopyahin','Copy')+'</button><button class="ab" onclick="regenMsg()">'+tx('Ulitin','Regenerate')+'</button><button class="ab" onclick="speakMsg(this)">'+tx('🔊 Basahin','🔊 Speak')+'</button><button class="ab" onclick="saveAsDoc(this)">'+tx('I-save bilang .doc','Save as .doc')+'</button></div>';
   }
-  return '<div class="msg" data-idx="'+idx+'"><div class="av '+(isUser?'user':'ai')+'">'+(isUser?tx('Ikaw','You'):'&#10022;')+'</div>'
+  return '<div class="msg" data-idx="'+idx+'"><div class="av '+(isUser?'user':'ai')+'">'+(isUser?tx('Ikaw','You'):logoSvg())+'</div>'
     +'<div class="mb"><div class="mm"><span class="mn">'+(isUser?tx('Ikaw','You'):'AI')+'</span><span class="mt">'+fmtTime(m.time)+'</span>'+mt+'</div>'
     +html+acts+'</div></div>';
 }
@@ -901,7 +952,7 @@ function addTyping(){
   var w=area.querySelector('.mw');
   if(!w){w=document.createElement('div');w.className='mw';area.appendChild(w);}
   var el=document.createElement('div');el.className='msg';el.id='typing-msg';
-  el.innerHTML='<div class="av ai">&#10022;</div><div class="mb"><div class="mm"><span class="mn">AI</span></div>'
+  el.innerHTML='<div class="av ai">'+logoSvg()+'</div><div class="mb"><div class="mm"><span class="mn">AI</span></div>'
     +'<div class="dots"><span></span><span></span><span></span></div></div>';
   w.appendChild(el);scrollBottom();
 }
@@ -974,7 +1025,7 @@ var VISION_MODELS = {
 };
 function modelSupportsVision(provider,model){
   if(provider==='gemini') return true;
-  if(provider==='openrouter') return /vision|llava|-vl\b|-vl-|gemini|gpt-4o|pixtral|llama-4/i.test(model);
+  if(provider==='openrouter') return /^openrouter\/free$|vision|llava|-vl\b|-vl-|gemini|gpt-4o|pixtral|llama-4/i.test(model);
   if(provider==='groq') return /llama-4|vision/i.test(model);
   return false;
 }
@@ -1301,13 +1352,14 @@ async function sendMessageInner(){
         if(vi>0) showToast(tx('⚡ Sinusubukan ang ','⚡ Trying ')+vq.label+'...','');
         setSt('thinking',vi===0?'Reading image...':tx('Sinusubukan: ','Trying: ')+vq.label+'...');
         var resp=await callAI(vq.provider,vq.model,chat.messages,vq.key.trim(),images,textFiles);
-        imgUsedModel=vq.provider+'|'+vq.model;
+        imgUsedModel=vq.provider+'|'+vq.model;noteOk(vq.provider,vq.model);
         remTyping();
         if(vi>0) showToast(tx('✅ Sumagot via ','✅ Replied via ')+vq.label,'success');
         chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:imgUsedModel});
         saveChats();renderMessages();setSt('ok','Ready');imgSuccess=true;break;
       }catch(e){
         var em=e.message||String(e);
+        noteFail(vq.provider,vq.model,em);
         // Skip dead/unavailable models (404 / no endpoints) so they don't mask the real error
         if(/404|no endpoints/i.test(em)){ if(looksGone(em))markDead(vq.model); continue; }
         imgLastErr=em;
@@ -1346,13 +1398,13 @@ async function sendMessageInner(){
       remTyping();
       var usedModel=currentProvider+'|'+currentModel;
       if(qi>0) showToast(tx('Awtomatikong lumipat: ','Auto fallback: ')+(q.label||currentModel),'success');
-      chat.lastModel=usedModel;
+      chat.lastModel=usedModel;noteOk(currentProvider,currentModel);
       chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:usedModel});
       saveChats();renderMessages();setSt('ok','Ready');
       succeeded=true;break;
     }catch(err){
       lastError=err.message||String(err)||'Unknown error';
-      if(looksGone(lastError))markDead(currentModel);
+      noteFail(currentProvider,currentModel,lastError);
       continue;
     }
   }
@@ -1368,6 +1420,7 @@ async function sendMessageInner(){
 
 async function callAI(provider,model,messages,key,images,textFiles){
   messages=messages.filter(function(m){return m.model!=='system'&&(m.content||m.role==='user');}); // keep error notices out of the AI's context
+  if(messages.length>24){messages=messages.slice(-24);while(messages.length>1&&messages[0].role!=='user')messages.shift();} // long chats: send only the latest turns (faster, cheaper)
   var sys=getActiveSys(),temp=parseFloat(settings.temperature),maxTok=parseInt(settings.maxTokens);
   if(provider==='groq')return callGroq(model,messages,key,sys,temp,maxTok,images,textFiles);
   if(provider==='gemini')return callGemini(model,messages,key,sys,temp,maxTok,images,textFiles);
@@ -1394,12 +1447,16 @@ async function callGroq(model,messages,key,sys,temp,maxTok,images,textFiles){
   });
   var r=await fetchT('https://api.groq.com/openai/v1/chat/completions',{
     method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},
-    body:JSON.stringify({model:model,temperature:temp,max_tokens:maxTok,messages:msgs})
+    body:JSON.stringify(/gpt-oss/.test(model)?{model:model,temperature:temp,max_tokens:maxTok,messages:msgs,reasoning_effort:'low'}:{model:model,temperature:temp,max_tokens:maxTok,messages:msgs})
   });
+  if(r.status===400&&/gpt-oss/.test(model)){ // in case a provider rejects reasoning_effort, retry plainly
+    r=await fetchT('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({model:model,temperature:temp,max_tokens:maxTok,messages:msgs})});
+  }
   var d=await safeJson(r);
   if(!r.ok || d.error)throw new Error(formatApiError('Groq', r, d));
   if(!d.choices || !d.choices[0] || !d.choices[0].message)throw new Error('Groq: unexpected response '+JSON.stringify(d).slice(0,300));
-  return d.choices[0].message.content;
+  var oc=d.choices[0].message.content;if(!oc||!String(oc).trim())throw new Error('Empty response from model');
+  return oc;
 }
 
 async function callGemini(model,messages,key,sys,temp,maxTok,images,textFiles){
@@ -1442,12 +1499,13 @@ async function callOpenRouter(model,messages,key,sys,temp,maxTok,images,textFile
   });
   var r=await fetchT('https://openrouter.ai/api/v1/chat/completions',{
     method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json','HTTP-Referer':location.origin,'X-Title':'FreeChat AI'},
-    body:JSON.stringify({model:model,temperature:temp,max_tokens:maxTok,messages:msgs})
+    body:JSON.stringify(/gpt-oss/.test(model)?{model:model,temperature:temp,max_tokens:maxTok,messages:msgs,reasoning:{effort:'low'}}:{model:model,temperature:temp,max_tokens:maxTok,messages:msgs})
   });
   var d=await safeJson(r);
   if(!r.ok || d.error)throw new Error(formatApiError('OpenRouter', r, d));
   if(!d.choices || !d.choices[0] || !d.choices[0].message)throw new Error('OpenRouter: unexpected response '+JSON.stringify(d).slice(0,300));
-  return d.choices[0].message.content;
+  var oc=d.choices[0].message.content;if(!oc||!String(oc).trim())throw new Error('Empty response from model');
+  return oc;
 }
 
 async function callCohere(model,messages,key,sys,temp,maxTok,textFiles){
@@ -1596,9 +1654,9 @@ async function regenSendInner(){
       var qKey=apiKeys[q.provider];
       if(!qKey||!qKey.trim())throw new Error('No API key for '+q.provider);
       var resp=await callAI(q.provider,q.model,chat.messages,qKey.trim(),[],[]);
-      remTyping();chat.lastModel=getModelKey(q.provider,q.model);chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:chat.lastModel});
+      remTyping();chat.lastModel=getModelKey(q.provider,q.model);noteOk(q.provider,q.model);chat.messages.push({role:'assistant',content:resp,time:Date.now(),model:chat.lastModel});
       saveChats();renderMessages();setSt('ok','Ready');ok=true;break;
-    }catch(err){lastError=err.message||String(err);if(looksGone(lastError))markDead(q.model);}
+    }catch(err){lastError=err.message||String(err);noteFail(q.provider,q.model,lastError);}
   }
   if(!ok){remTyping();setSt('err','Error');chat.messages.push({role:'assistant',content:friendlyError(lastError,'text'),time:Date.now(),model:'system'});saveChats();renderMessages();}
   isLoading=false;document.getElementById('send-btn').disabled=false;
@@ -1677,7 +1735,7 @@ function onModelChange(){
 function updateModelBadge(){
   var p=getSelectedProviderPreference();
   var b=document.getElementById('pbadge');
-  var labels={auto:'🔁 Auto',groq:'⚡ Groq',gemini:'✨ Gemini',openrouter:'🔀 OpenRouter',cohere:'🟠 Cohere'};
+  var labels={auto:'Auto',groq:'Groq',gemini:'Gemini',openrouter:'OpenRouter',cohere:'Cohere'};
   b.textContent=labels[p]||p;b.className='pb pb-'+p;
 }
 async function refreshOpenRouterFreeModels(){
@@ -1686,7 +1744,9 @@ async function refreshOpenRouterFreeModels(){
     var r=await fetchT('https://openrouter.ai/api/v1/models',{},15000);
     var d=await r.json();
     if(!d.data)return;
-    var free=d.data.filter(function(m){return m.id && m.id.slice(-5)===':free' && !isDeadModel(m.id);}).slice(0,18);
+    var PREF=['openai/gpt-oss-120b:free','nvidia/nemotron-3-super','nvidia/nemotron-3.5','nvidia/nemotron-3-ultra','openai/gpt-oss-20b:free'];
+    function rank(id){for(var i=0;i<PREF.length;i++)if(id.indexOf(PREF[i])===0)return i;return 50;}
+    var free=d.data.filter(function(m){return m.id && m.id.slice(-5)===':free' && !isDeadModel(m.id);}).sort(function(a,b){return rank(a.id)-rank(b.id);}).slice(0,8);
     if(!free.length)return;
     var sel=document.getElementById('model-selector');
     var og=null;
@@ -1701,6 +1761,7 @@ async function refreshOpenRouterFreeModels(){
     var freshOpenRouter = free.map(function(m){
       return {provider:'openrouter', model:m.id, label:(m.name||m.id).replace(/ \(free\)$/i,'')+' (OR)'};
     });
+    freshOpenRouter.push({provider:'openrouter',model:'openrouter/free',label:'OpenRouter Free Router'});
     FREE_MODELS = otherProviders.concat(freshOpenRouter);
   }catch(e){console.warn('OpenRouter model refresh failed',e);}
 }
@@ -1757,13 +1818,13 @@ function showToast(msg,type){
 }
 // ============ LANGUAGE + THEME ============
 var STRINGS={
- brand_sub:['Libreng AI chat','Free AI chat'],new_chat:['Bagong chat','New chat'],conversations:['Mga usapan','Conversations'],
+ brand_sub:['Libreng AI chat','Free AI chat'],color_label:['Kulay','Color'],new_chat:['Bagong chat','New chat'],conversations:['Mga usapan','Conversations'],
  search_ph:['Maghanap ng chat...','Search chats...'],lang_label:['Wika','Language'],theme_label:['Tema','Theme'],light:['Maliwanag','Light'],dark:['Madilim','Dark'],
  roles:['Mga AI role','AI roles'],sysprompt:['System prompt','System prompt'],settings:['Mga setting','Settings'],apikeys:['Mga API key','API keys'],
  export:['I-export ang backup','Export backup'],import:['I-import ang backup','Import backup'],clear:['Burahin lahat ng chat','Clear all chats'],
  install_txt:['I-install ang FreeChat AI bilang app para full-screen at mas mabilis buksan.','Install FreeChat AI as an app for full screen and faster access.'],
  install_btn:['I-install','Install'],close:['Isara','Close'],menu:['Menu','Menu'],sel_title:['Piliin ang provider — awtomatikong lilipat sa iba kung pumalya','Choose a provider — it falls back automatically if one fails'],
- opt_auto:['Auto fallback (Gemini → OpenRouter → Groq → Cohere)','Auto fallback (Gemini → OpenRouter → Groq → Cohere)'],
+ opt_auto:['Auto — pinakamabilis muna (Groq → Gemini → Cohere → OpenRouter)','Auto — fastest first (Groq → Gemini → Cohere → OpenRouter)'],
  attach:['Mag-attach ng file','Attach a file'],msg_ph:['Mag-message sa AI...','Message AI...'],
  img_title:['Image mode: pilitin ang paggawa ng image','Image mode: force image generation'],mic_title:['Voice input (speech-to-text)','Voice input (speech-to-text)'],send:['Ipadala','Send'],
  enter_hint:['Enter = ipadala, Shift+Enter = bagong linya','Enter = send, Shift+Enter = new line'],drop:['I-drop ang mga file para i-attach','Drop files to attach'],
@@ -1796,12 +1857,57 @@ function setLang(l){
   document.documentElement.lang=(LANG==='tl')?'fil':'en';
   applyStatic();
   try{
-    renderChatList();renderMessages();updateRoleInd();updateApiSt();updateModelBadge();renderRoleCards();setImageMode(forceImageMode);
+    renderSwatches();renderChatList();renderMessages();updateRoleInd();updateApiSt();updateModelBadge();renderRoleCards();setImageMode(forceImageMode);
     ['groq','gemini','openrouter','cohere','pollinations'].forEach(updateKeyStatus);
     var inp=document.getElementById('user-input');document.getElementById('char-count').textContent=cc(inp?inp.value.length:0);
     if(!isLoading)setSt('ok',ST_READY());
   }catch(e){}
 }
+
+// ============ ACCENT COLOR ============
+var ACCENTS={ember:{h:null,tl:'Apoy',en:'Ember'},violet:{h:'#6d4aff',tl:'Ube',en:'Violet'},ocean:{h:'#0a6cf0',tl:'Dagat',en:'Ocean'},emerald:{h:'#0b8a5a',tl:'Berde',en:'Emerald'},rose:{h:'#d6246e',tl:'Rosas',en:'Rose'},amber:{h:'#c2570a',tl:'Ginto',en:'Amber'}};
+var ACC_PROPS=['--accent','--accent2','--accent-rgb','--accent-text','--accent-ink'];
+function logoSvg(){return '<svg class="mk" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-logo"/></svg>';}
+function _rgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+function _hsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0;if(mx!==mn){var d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;}return [h,s,l];}
+function _rgbFromHsl(h,s,l){h=((h%360)+360)%360;var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,r=0,g=0,b=0;
+  if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+  return [Math.round((r+m)*255),Math.round((g+m)*255),Math.round((b+m)*255)];}
+function _lum(c){var a=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*a[0]+.7152*a[1]+.0722*a[2];}
+function _contrast(a,b){var x=_lum(a),y=_lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);}
+function _hex(c){return '#'+c.map(function(v){return ('0'+v.toString(16)).slice(-2);}).join('');}
+function getAccent(){try{var a=localStorage.getItem('fc_accent')||'ember';if(ACCENTS[a]||/^#[0-9a-f]{6}$/i.test(a))return a;}catch(e){}return 'ember';}
+function applyAccent(a){
+  a=a||getAccent();var st=document.body.style;
+  var hex=ACCENTS[a]?ACCENTS[a].h:(/^#[0-9a-f]{6}$/i.test(a)?a:null);
+  document.body.setAttribute('data-accent',ACCENTS[a]?a:(hex?'custom':'ember'));
+  if(!hex){ACC_PROPS.forEach(function(p){st.removeProperty(p);});return;}
+  var dark=document.body.getAttribute('data-theme')==='dark';
+  var c=_rgb(hex),hs=_hsl(c[0],c[1],c[2]),h=hs[0],sat=Math.max(hs[1],.55),l=hs[2],acc,acc2,txt;
+  if(dark){
+    l=Math.min(Math.max(l,.5),.62);acc=_rgbFromHsl(h,sat,l);acc2=_rgbFromHsl(h+10,sat,Math.min(l+.07,.7));
+    var tl=.72;txt=_rgbFromHsl(h,Math.min(sat,.9),tl);while(_contrast(txt,[11,11,18])<7&&tl<.92){tl+=.03;txt=_rgbFromHsl(h,Math.min(sat,.9),tl);}
+  }else{
+    l=Math.min(Math.max(l,.36),.6);
+    acc=_rgbFromHsl(h,sat,l);acc2=_rgbFromHsl(h+10,sat,Math.min(l+.06,.64));
+    var tl2=l;txt=acc;while(_contrast(txt,[246,244,239])<5&&tl2>.12){tl2-=.02;txt=_rgbFromHsl(h,sat,tl2);}
+  }
+  var inkW=Math.min(_contrast([255,255,255],acc),_contrast([255,255,255],acc2)),inkB=Math.min(_contrast([17,17,24],acc),_contrast([17,17,24],acc2));
+  st.setProperty('--accent-ink',inkW>=inkB?'#fff':'#111118');
+  st.setProperty('--accent',_hex(acc));st.setProperty('--accent2',_hex(acc2));st.setProperty('--accent-rgb',acc.join(','));st.setProperty('--accent-text',_hex(txt));
+}
+function setAccent(a){try{localStorage.setItem('fc_accent',a);}catch(e){}applyAccent(a);renderSwatches();}
+function renderSwatches(){
+  var el=document.getElementById('swatches');if(!el)return;var cur=getAccent(),i=LANG==='en'?'en':'tl';
+  var html=Object.keys(ACCENTS).map(function(k){
+    var base=ACCENTS[k].h||'#e8412c',nm=ACCENTS[k][i];
+    return '<button type="button" class="sw" style="--c:'+base+'" aria-pressed="'+(cur===k)+'" aria-label="'+esc(nm)+'" title="'+esc(nm)+'" onclick="setAccent(\''+k+'\')"></button>';
+  }).join('');
+  var cn=tx('Sariling kulay','Custom color'),isC=!ACCENTS[cur];
+  html+='<label class="sw sw-custom" aria-pressed="'+isC+'" title="'+esc(cn)+'"><input type="color" id="accent-custom" value="'+(isC?cur:'#6d4aff')+'" aria-label="'+esc(cn)+'" oninput="setAccent(this.value)"></label>';
+  el.innerHTML=html;
+}
+
 function applyTheme(t){
   t=(t==='dark')?'dark':'light';
   document.body.setAttribute('data-theme',t);
@@ -1809,6 +1915,7 @@ function applyTheme(t){
   var l=document.getElementById('th-light'),d=document.getElementById('th-dark');
   if(l){l.classList.toggle('active',t==='light');l.setAttribute('aria-pressed',t==='light');}
   if(d){d.classList.toggle('active',t==='dark');d.setAttribute('aria-pressed',t==='dark');}
+  try{applyAccent();}catch(e){}
 }
 function setTheme(t){try{localStorage.setItem('fc_theme',t==='dark'?'dark':'light');}catch(e){}applyTheme(t);}
 var ST_MAP={'Ready':['Handa','Ready'],'Error':['May error','Error'],'No key':['Walang key','No key'],'Need Gemini key':['Kailangan ng Gemini key','Gemini key needed'],'Reading image...':['Binabasa ang image...','Reading image...'],'Free image gen (Pollinations)...':['Gumagawa ng image...','Generating image...']};
@@ -2056,6 +2163,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
 // ============ INIT EXTRAS ============
 document.getElementById('ver-badge').textContent='FreeChat AI v'+APP_VERSION;
 applyStatic();
+renderSwatches();
 document.getElementById('char-count').textContent=cc(0);
 ['groq','gemini','openrouter','cohere','pollinations'].forEach(updateKeyStatus);
 applyTheme((function(){try{return localStorage.getItem('fc_theme')==='dark'?'dark':'light';}catch(e){return 'light';}})());
