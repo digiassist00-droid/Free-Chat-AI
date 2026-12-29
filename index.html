@@ -382,6 +382,26 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 @media (prefers-reduced-motion:reduce){.tab-spin,.tab-dot,.alert-card{animation:none}}
 #send-btn.stop{background:linear-gradient(135deg,#d6303a,#b3202a);box-shadow:0 2px 10px rgba(214,48,58,.35);color:#fff}
 #send-btn.stop .ic{width:18px;height:18px;fill:currentColor}
+
+.ci-more{opacity:0;font-size:17px;line-height:1;color:var(--muted);padding:2px 6px;border-radius:6px;flex-shrink:0;transition:opacity .15s,color .15s,background .15s;cursor:pointer}
+.ci:hover .ci-more,.ci.active .ci-more,.ci-more:focus-visible{opacity:1}
+.ci-more:hover{color:var(--text);background:var(--accent-soft)}
+@media(hover:none){.ci-more{opacity:.8}}
+#chat-menu{position:fixed;z-index:260;min-width:210px;background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:6px;animation:cm-in .14s var(--ease)}
+#chat-menu button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:var(--text);font:inherit;font-size:13.5px;text-align:left;padding:9px 11px;border-radius:9px;cursor:pointer;min-height:40px}
+#chat-menu button:hover,#chat-menu button:focus-visible{background:var(--accent-soft);outline:none}
+#chat-menu button.danger{color:var(--danger)}
+#chat-menu .cm-i{width:18px;text-align:center;flex-shrink:0;opacity:.8}
+@keyframes cm-in{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:none}}
+#undo-bar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:270;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);padding:9px 10px 9px 14px;font-size:13px;color:var(--text);animation:cm-in .18s var(--ease)}
+#undo-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#tb-anchor{position:relative;height:0;flex-shrink:0}
+#to-bottom{position:absolute;right:16px;bottom:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--panel);color:var(--text);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .18s,transform .18s var(--ease);z-index:20}
+#to-bottom.show{opacity:1;pointer-events:auto;transform:none}
+#to-bottom .ic{width:20px;height:20px}
+#rename-input{font-family:inherit;font-size:15px;min-height:46px;resize:none}
+#rename-modal .ma2{flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){#chat-menu,#undo-bar{animation:none}#to-bottom{transition:none}}
 </style>
 </head>
 <body data-theme="light">
@@ -413,6 +433,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></symbol>
+<symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
 </defs></svg>
@@ -458,6 +479,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
   </header>
   <nav id="tabbar" aria-label="Open chats"></nav>
   <div id="chat-area" aria-live="polite"></div>
+  <div id="tb-anchor"><button id="to-bottom" type="button" onclick="scrollBottom()" data-i-title="to_bottom" aria-label="Scroll to latest message"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-down"/></svg></button></div>
   <div id="input-area">
     <div class="iw">
       <div id="img-previews" class="img-prev-row"></div>
@@ -526,6 +548,14 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
     <div class="fl" style="margin-bottom:5px" data-i="custom_role">Custom role (optional)</div>
     <textarea class="fi" id="custom-role-text" data-i-ph="custom_ph" placeholder="Example: You are an expert on Philippine history..."></textarea>
     <div class="ma2"><button class="bg2" onclick="closeModal('role-modal')" data-i="cancel">Cancel</button><button class="bp" onclick="saveRole()" data-i="apply_chat">Apply to chat</button></div>
+  </div>
+</div>
+<div class="mbk" id="rename-modal" role="dialog" aria-modal="true" aria-labelledby="rename-h">
+  <div class="modal">
+    <h2 id="rename-h" data-i="ren_h">Rename chat</h2>
+    <p class="msub" data-i="ren_sub">Give this chat a name you will recognize. Leave it empty to use the automatic name.</p>
+    <input class="fi" id="rename-input" type="text" maxlength="60" autocomplete="off" aria-labelledby="rename-h" onkeydown="if(event.key==='Enter'){event.preventDefault();saveRename();}">
+    <div class="ma2"><button class="bg2" onclick="saveRename(true)" data-i="ren_auto">Automatic</button><button class="bg2" onclick="closeModal('rename-modal')" data-i="cancel">Cancel</button><button class="bp" onclick="saveRename()" data-i="save">Save</button></div>
   </div>
 </div>
 <div class="mbk" id="sys-modal" role="dialog" aria-modal="true" aria-labelledby="sys-h">
@@ -597,7 +627,7 @@ textarea.fi{font-family:var(--font);resize:vertical;min-height:80px;font-size:13
 <div id="alerts" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
-var APP_VERSION='1.2.1';
+var APP_VERSION='1.3.0';
 var LANG=(function(){try{return localStorage.getItem('fc_lang')==='tl'?'tl':'en';}catch(e){return 'en';}})();
 function tx(tl,en){return LANG==='en'?en:tl;}
 function cc(n){return n+' '+tx('karakter','characters');}
@@ -637,7 +667,7 @@ function sanitizeChats(src){
     });
     var role;
     if(c.role&&typeof c.role==='object')role={id:String(c.role.id||'custom').slice(0,30),icon:String(c.role.icon||'').slice(0,8),name:String(c.role.name||'').slice(0,60),desc:String(c.role.desc||'').slice(0,160),prompt:String(c.role.prompt||'').slice(0,4000)};
-    out[id]={title:typeof c.title==='string'?c.title.slice(0,80):'',messages:msgs,model:typeof c.model==='string'?c.model.slice(0,60):'auto|auto',providerPref:/^(auto|gemini|openrouter|groq|cohere)$/.test(c.providerPref)?c.providerPref:'auto',created:typeof c.created==='number'?c.created:Date.now(),role:role,pinned:!!c.pinned,lastModel:typeof c.lastModel==='string'?c.lastModel.slice(0,140):undefined};
+    out[id]={title:typeof c.title==='string'?c.title.slice(0,80):'',titleLocked:c.titleLocked===true,messages:msgs,model:typeof c.model==='string'?c.model.slice(0,60):'auto|auto',providerPref:/^(auto|gemini|openrouter|groq|cohere)$/.test(c.providerPref)?c.providerPref:'auto',created:typeof c.created==='number'?c.created:Date.now(),role:role,pinned:!!c.pinned,lastModel:typeof c.lastModel==='string'?c.lastModel.slice(0,140):undefined};
   });
   return out;
 }
@@ -951,14 +981,14 @@ function renderChatList(){
     var rt=c.role&&c.role.id!=='default'?'<span class="ci-role">'+esc(c.role.icon)+'</span>':'';
     var pin='<span class="ci-pin'+(c.pinned?' on':'')+'" onclick="togglePin(\''+id+'\',event)" title="'+esc(tx('I-pin','Pin'))+'">'+(c.pinned?'★':'☆')+'</span>';
     var cst=busy[id]?'<span class="ci-st"><span class="tab-spin" role="img" aria-label="'+esc(tx('Sumasagot...','Replying...'))+'"></span></span>':(unread[id]?'<span class="ci-st"><span class="tab-dot" role="img" aria-label="'+esc(tx('May bagong sagot','New reply'))+'"></span></span>':'');
-    return '<div class="ci'+(id===activeChatId?' active':'')+(c.pinned?' pinned':'')+(unread[id]?' unread':'')+'" onclick="activateChat(\''+id+'\');closeSidebar()">'
+    return '<div class="ci'+(id===activeChatId?' active':'')+(c.pinned?' pinned':'')+(unread[id]?' unread':'')+'" onclick="activateChat(\''+id+'\');closeSidebar()" ondblclick="renameChat(\''+id+'\',event)" oncontextmenu="openChatMenu(\''+id+'\',event);return false">'
       +pin+'<span class="ci-title">'+esc((!c.title||c.title==='New Chat')?tx('Bagong chat','New chat'):c.title)+'</span>'
-      +cst+rt+'<span class="ci-del" role="button" aria-label="'+esc(tx('Burahin','Delete'))+'" title="'+esc(tx('Burahin','Delete'))+'" onclick="deleteChat(\''+id+'\',event)">&#x2715;</span></div>';
+      +cst+rt+'<span class="ci-more" role="button" tabindex="0" aria-haspopup="menu" aria-label="'+esc(tx('Mga aksyon sa chat','Chat actions'))+'" title="'+esc(tx('Mga aksyon sa chat','Chat actions'))+'" onclick="openChatMenu(\''+id+'\',event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){openChatMenu(\''+id+'\',event)}">&#8943;</span><span class="ci-del" role="button" aria-label="'+esc(tx('Burahin','Delete'))+'" title="'+esc(tx('Burahin','Delete'))+'" onclick="deleteChat(\''+id+'\',event)">&#x2715;</span></div>';
   }).join('')||'<div class="empty-list">'+(q?tx('Walang tugma na chat','No matching chats'):tx('Wala pang usapan','No conversations yet'))+'</div>';
 }
 
 function updateChatTitle(id,msg){
-  if(chats[id]&&chats[id].messages.length<=1){
+  if(chats[id]&&!chats[id].titleLocked&&chats[id].messages.length<=1){
     chats[id].title=msg.slice(0,32)+(msg.length>32?'\u2026':'');
     saveChats();renderChatList();
   }
@@ -2212,6 +2242,138 @@ function setupShortcuts(){
   });
 }
 
+
+// ===== v1.3.0: chat actions (rename, export, duplicate, undo delete) =====
+function chatTitleDefault(id){var c=chats[id];if(!c)return '';var m=(c.messages||[]).filter(function(x){return x.role==='user'&&x.content;})[0];if(!m)return '';var t=String(m.content).replace(/\s+/g,' ').trim();return t.slice(0,32)+(t.length>32?'\u2026':'');}
+var renameId=null;
+function renameChat(id,e){
+  if(e){if(e.stopPropagation)e.stopPropagation();if(e.preventDefault)e.preventDefault();}
+  closeChatMenu();
+  if(!chats[id])return;
+  renameId=id;
+  var inp=document.getElementById('rename-input');
+  inp.value=(!chats[id].title||chats[id].title==='New Chat')?'':chats[id].title;
+  inp.placeholder=tx('Pangalan ng chat','Chat name');
+  openModal('rename-modal');
+  setTimeout(function(){inp.focus();inp.select();},60);
+}
+function saveRename(auto){
+  var id=renameId;
+  if(!id||!chats[id]){closeModal('rename-modal');return;}
+  var v=document.getElementById('rename-input').value.replace(/\s+/g,' ').trim().slice(0,60);
+  if(auto===true||!v){chats[id].titleLocked=false;chats[id].title=chatTitleDefault(id);}
+  else{chats[id].title=v;chats[id].titleLocked=true;}
+  saveChats();renderChatList();renderTabs();closeModal('rename-modal');renameId=null;
+  showToast(tx('Napalitan ang pangalan ng chat','Chat renamed'),'success');
+}
+var _cmOff=null;
+function closeChatMenu(){
+  var m=document.getElementById('chat-menu');if(m)m.remove();
+  if(_cmOff){_cmOff();_cmOff=null;}
+}
+function openChatMenu(id,e){
+  if(e){if(e.stopPropagation)e.stopPropagation();if(e.preventDefault)e.preventDefault();}
+  closeChatMenu();
+  var c=chats[id];if(!c)return;
+  var items=[['rename',tx('Palitan ang pangalan','Rename'),'&#9998;'],['pin',c.pinned?tx('I-unpin','Unpin'):tx('I-pin','Pin'),'&#9733;'],['export',tx('I-export ang chat (.md)','Export chat (.md)'),'&#11015;'],['dup',tx('I-duplicate','Duplicate'),'&#10064;'],['del',tx('Burahin','Delete'),'&#10005;']];
+  var m=document.createElement('div');m.id='chat-menu';m.setAttribute('role','menu');
+  m.innerHTML=items.map(function(it){return '<button type="button" role="menuitem" data-a="'+it[0]+'"'+(it[0]==='del'?' class="danger"':'')+'><span class="cm-i">'+it[2]+'</span>'+esc(it[1])+'</button>';}).join('');
+  document.body.appendChild(m);
+  var x=0,y=0;
+  if(e&&e.type==='contextmenu'){x=e.clientX;y=e.clientY;}
+  else{var el=e&&(e.currentTarget||e.target);var r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null;if(r){x=r.left;y=r.bottom+4;}else{x=40;y=80;}}
+  var w=m.offsetWidth,h=m.offsetHeight;
+  x=Math.max(8,Math.min(x,window.innerWidth-w-8));y=Math.max(8,Math.min(y,window.innerHeight-h-8));
+  m.style.left=x+'px';m.style.top=y+'px';
+  m.onclick=function(ev){
+    var b=ev.target.closest?ev.target.closest('button'):null;if(!b)return;
+    var a=b.getAttribute('data-a');closeChatMenu();
+    if(a==='rename')renameChat(id);
+    else if(a==='pin')togglePin(id,{stopPropagation:function(){}});
+    else if(a==='export')exportOneChat(id);
+    else if(a==='dup')duplicateChat(id);
+    else if(a==='del')deleteChat(id);
+  };
+  var first=m.querySelector('button');if(first)first.focus();
+  function onDoc(ev){if(!m.contains(ev.target))closeChatMenu();}
+  function onKey(ev){
+    if(ev.key==='Escape'){closeChatMenu();return;}
+    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){
+      ev.preventDefault();var bs=[].slice.call(m.querySelectorAll('button')),i=bs.indexOf(document.activeElement);
+      i=ev.key==='ArrowDown'?(i+1)%bs.length:(i-1+bs.length)%bs.length;bs[i].focus();
+    }
+  }
+  setTimeout(function(){document.addEventListener('click',onDoc,true);document.addEventListener('contextmenu',onDoc,true);document.addEventListener('keydown',onKey,true);window.addEventListener('resize',closeChatMenu);},0);
+  _cmOff=function(){document.removeEventListener('click',onDoc,true);document.removeEventListener('contextmenu',onDoc,true);document.removeEventListener('keydown',onKey,true);window.removeEventListener('resize',closeChatMenu);};
+}
+function exportOneChat(id){
+  var c=chats[id];if(!c)return;
+  var L=['# '+chatLabel(id),'',tx('Na-export mula sa FreeChat AI noong ','Exported from FreeChat AI on ')+new Date().toLocaleString(),''];
+  (c.messages||[]).forEach(function(m){
+    var who=m.role==='user'?tx('Ikaw','You'):'AI';
+    L.push('## '+who+(m.time?' ('+new Date(m.time).toLocaleString()+')':''),'',String(m.content||''),'');
+    (m.images||[]).forEach(function(u){
+      if(/^https:\/\//i.test(u))L.push('!['+tx('larawan','image')+']('+String(u).replace(/\)/g,'%29')+')','');
+      else L.push('_['+tx('naka-embed na larawan, hindi kasama sa export','embedded image, not included in this export')+']_','');
+    });
+  });
+  var name=(chatLabel(id).replace(/[^\p{L}\p{N} ._-]/gu,'').trim().slice(0,40))||'chat';
+  var blob=new Blob(['\ufeff'+L.join('\n')],{type:'text/markdown;charset=utf-8'});
+  var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name+'.md';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1500);
+  showToast(tx('Na-export ang chat','Chat exported'),'success');
+}
+function duplicateChat(id){
+  var c=chats[id];if(!c)return;
+  var nid='c'+Date.now();while(chats[nid])nid='c'+(Number(nid.slice(1))+1);
+  var cp=JSON.parse(JSON.stringify(c));
+  cp.title=(chatLabel(id)+' '+tx('(kopya)','(copy)')).slice(0,80);cp.titleLocked=true;cp.pinned=false;cp.created=Date.now();
+  chats[nid]=cp;saveChats();activateChat(nid);
+  showToast(tx('Na-duplicate ang chat','Chat duplicated'),'success');
+}
+var _undoT=null;
+function hideUndo(){var d=document.getElementById('undo-bar');if(d)d.remove();if(_undoT){clearTimeout(_undoT);_undoT=null;}}
+function showUndo(label,fn){
+  hideUndo();
+  var d=document.createElement('div');d.id='undo-bar';d.setAttribute('role','status');
+  var sp=document.createElement('span');sp.textContent=tx('Nabura: ','Deleted: ')+label;
+  var b=document.createElement('button');b.type='button';b.className='ab';b.textContent=tx('I-undo','Undo');
+  b.onclick=function(){hideUndo();fn();};
+  d.appendChild(sp);d.appendChild(b);document.body.appendChild(d);
+  _undoT=setTimeout(hideUndo,8000);
+}
+function deleteChat(id,e){
+  if(e&&e.stopPropagation)e.stopPropagation();
+  var c=chats[id];if(!c)return;
+  var snap=JSON.parse(JSON.stringify(c)),wasTab=tabs.indexOf(id)!==-1,label=chatLabel(id);
+  deleteChatNow(id);
+  showUndo(label.length>28?label.slice(0,28)+'\u2026':label,function(){
+    if(chats[id])return;
+    chats[id]=snap;saveChats();
+    if(wasTab&&tabs.indexOf(id)===-1){tabs.push(id);}
+    activateChat(id);
+  });
+}
+// scroll-to-latest button
+(function(){
+  var a=document.getElementById('chat-area'),b=document.getElementById('to-bottom');
+  if(!a||!b)return;
+  function upd(){b.classList.toggle('show',a.scrollHeight-a.scrollTop-a.clientHeight>240);}
+  a.addEventListener('scroll',upd,{passive:true});
+  new MutationObserver(function(){setTimeout(upd,60);}).observe(a,{childList:true});
+  window.addEventListener('resize',upd);
+})();
+// F2 renames the open chat (when not typing)
+document.addEventListener('keydown',function(e){
+  if(e.key!=='F2')return;
+  var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(activeChatId){e.preventDefault();renameChat(activeChatId);}
+});
+Object.assign(STRINGS,{
+  ren_h:['Palitan ang pangalan ng chat','Rename chat'],ren_sub:['Bigyan ng pangalang makikilala mo ang chat na ito. Iwanang blangko para sa awtomatikong pangalan.','Give this chat a name you will recognize. Leave it empty to use the automatic name.'],
+  ren_auto:['Awtomatiko','Automatic'],to_bottom:['Pumunta sa pinakabagong mensahe','Scroll to latest message']
+});
+
 // ============ PWA: INSTALL BANNER ============
 var deferredInstallPrompt=null;
 window.addEventListener('beforeinstallprompt',function(e){
@@ -2466,7 +2628,7 @@ function renderTabs(){
     var t=chatLabel(id);
     var st=busy[id]?'<span class="tab-spin" role="img" aria-label="'+esc(tx('Sumasagot...','Replying...'))+'"></span>':(unread[id]?'<span class="tab-dot" role="img" aria-label="'+esc(tx('May bagong sagot','New reply'))+'"></span>':'');
     var ic=(c.role&&c.role.id!=='default'&&c.role.icon)?esc(c.role.icon)+' ':'';
-    return '<div class="tab'+(id===activeChatId?' active':'')+(unread[id]?' unread':'')+'" role="tab" aria-selected="'+(id===activeChatId)+'" tabindex="0" title="'+esc(t)+'" onclick="activateChat(\''+id+'\')" onauxclick="if(event.button===1)closeTab(\''+id+'\',event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();activateChat(\''+id+'\')}">'
+    return '<div class="tab'+(id===activeChatId?' active':'')+(unread[id]?' unread':'')+'" role="tab" aria-selected="'+(id===activeChatId)+'" tabindex="0" title="'+esc(t)+'" onclick="activateChat(\''+id+'\')" ondblclick="renameChat(\''+id+'\',event)" oncontextmenu="openChatMenu(\''+id+'\',event);return false" onauxclick="if(event.button===1)closeTab(\''+id+'\',event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();activateChat(\''+id+'\')}">'
       +st+'<span class="tab-t">'+ic+esc(t)+'</span><span class="tab-x" role="button" aria-label="'+esc(tx('Isara ang tab','Close tab'))+'" onclick="closeTab(\''+id+'\',event)">&#x2715;</span></div>';
   }).join('');
   var prev=el.querySelector('.tabs'),sl=prev?prev.scrollLeft:0;
@@ -2497,7 +2659,7 @@ function activateChat(id){
   renderMessages();updateRoleInd();updateModelBadge();renderRoleCards();
   syncBusyUI();
 }
-function deleteChat(id,e){
+function deleteChatNow(id,e){
   if(e)e.stopPropagation();
   delete chats[id];delete busy[id];delete unread[id];delete chatSt[id];delete drafts[id];delete pendingByChat[id];
   tabs=tabs.filter(function(t){return t!==id;});

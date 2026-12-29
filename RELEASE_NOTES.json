@@ -2,6 +2,19 @@
  "app": "freechat-ai",
  "entries": [
   {
+   "version": "1.3.0",
+   "date": "2026-12-29",
+   "title": "Rename your chats, plus undo and more chat actions",
+   "type": "new",
+   "published": false,
+   "bullets": [
+    "Rename any chat. Use the three-dot button, double-click, right-click, or press F2.",
+    "New chat menu: rename, pin, export a chat as a file, duplicate, or delete.",
+    "Deleted a chat by mistake? Tap Undo within a few seconds to bring it back.",
+    "A new button takes you straight to the latest message in long chats."
+   ]
+  },
+  {
    "version": "1.2.1",
    "date": "2026-12-29",
    "title": "Clearer image errors and a second free image source",
